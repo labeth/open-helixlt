@@ -1,0 +1,117 @@
+schemaVersion: 3
+architecture:
+  functionalGroups:
+  - id: FG-FAM
+    name: Family governance
+    description: The project's front door, its specifications, its system model and the rules every repository keeps.
+    prose: 'The project is a system of systems: the simulator, the SHARC toolchain, the SDK, the sound layer and the
+      firmware are separate repositories, each with its own model. This group holds what belongs to no single code
+      repository: the specifications in our own words, the cross-cutting documentation (provenance, licences, safety,
+      set-up, status) and this model, which composes the five repositories'' models as subsystems.'
+  functionalUnits:
+  - id: FU-FAM-GOVERNANCE
+    name: Family model and front door
+    group: FG-FAM
+    prose: 'The open-helixlt repository''s README and status, and this model. It holds no code; each repository''s
+      decisions stay in its own decision log.'
+  - id: FU-FAM-SPECS
+    name: Specifications in our own words
+    group: FG-FAM
+    prose: 'specs/: the Helix LT hardware and its interfaces in the project''s own words, after a provenance review;
+      every hardware fact UNVERIFIED until measured on a unit. The simulator models the board from them, the SDK''s
+      board support and update tools implement them, the firmware runs on them.'
+  - id: FU-FAM-PROVENANCE
+    name: Provenance and licence rules
+    group: FG-FAM
+    prose: 'docs/contributing.md: the shared provenance rules (no vendor material, every fact names its origin, hardware
+      facts and interop literals in reviewed form), the one licence (GPL-3.0-or-later), the publication gate, and the worktree and merge process.'
+  - id: FU-FAM-SAFETY
+    name: Update, recovery and first-load safety
+    group: FG-FAM
+    prose: 'docs/safety.md: the update and recovery story in public terms (spec 08 section 7 and its device
+      contract), the recovery paths, the ranked risks and the staged first-load plan; the rules that nothing reaches a
+      unit without its owner''s decision and that every package passes the simulator first.'
+  - id: FU-FAM-REPOSITORIES
+    name: Repository family
+    group: FG-FAM
+    prose: 'docs/architecture.md and docs/getting-started.md: the five repositories, their roles, licences and
+      dependencies, and how a developer builds each and runs the simulator.'
+  actors:
+  - id: ACT-FAM-OWNER
+    name: Project owner
+    description: Maintains the project, approves its requirements and decisions, decides when a repository becomes
+      public and whether anything is loaded onto a real unit.
+  - id: ACT-FAM-CONTRIBUTOR
+    name: Contributor
+    description: Proposes a change to a repository of the project, written from public documentation and the
+      project's specifications.
+  - id: ACT-FAM-UNIT
+    name: Helix LT unit
+    description: A physical unit owned by someone; reached only through the owner's decision, the update service
+      of spec 08 section 7 and the tools that guard it.
+  interfaces:
+  - id: IF-FAM-SPECS
+    name: Specifications
+    protocol: Markdown documents (specs/00-11)
+    owner: FU-FAM-SPECS
+  - id: IF-FAM-MODEL
+    name: Family model and owner review
+    protocol: Engineering model (model/), README and docs/owner-review.md
+    owner: FU-FAM-GOVERNANCE
+  - id: IF-FAM-PROVENANCE-RULES
+    name: Provenance and licence rules
+    protocol: Markdown documents (docs/contributing.md and each repository's CONTRIBUTING.md)
+    owner: FU-FAM-PROVENANCE
+  - id: IF-FAM-SAFETY-RULES
+    name: Update, recovery and first-load contract
+    protocol: Markdown document (docs/safety.md) and specs 08 section 7
+    owner: FU-FAM-SAFETY
+  dataObjects:
+  - id: DO-FAM-SPEC-SECTION
+    name: Specification section
+  - id: DO-FAM-RULE
+    name: Project rule (provenance, licence or safety)
+  - id: DO-FAM-DECISION
+    name: Owner decision
+  - id: DO-FAM-UPDATE-PACKAGE
+    name: Update package on its way to a unit
+  contract:
+    provides:
+    - id: CAP-FAM-OPEN-FIRMWARE
+      kind: capability
+      note: An open, independent firmware for the Helix LT and the tools to build, test and install it, as one
+        project of separate repositories.
+    - id: CAP-FAM-SPECS
+      kind: capability
+      note: Implementable specifications, in our own words, of the Helix LT hardware and its interfaces.
+    - id: CAP-FAM-PROVENANCE
+      kind: capability
+      note: Every repository written from public documentation and the project's specifications, each fact with the
+        kind of its origin, with no vendor
+        material, under the project's one licence.
+    - id: CAP-FAM-SAFE-DEPLOYMENT
+      kind: capability
+      note: Nothing reaches a real unit without its owner's decision; firmware passes the simulator first; the unit
+        is meant to stay recoverable; the first load is staged.
+  composition:
+    subsystems:
+    - id: SUB-FAM-SIM
+      name: open-helixlt-sim
+      dependency: sim
+      publication: public
+    - id: SUB-FAM-TC
+      name: open-sharc-toolchain
+      dependency: tc
+      publication: public
+    - id: SUB-FAM-SDK
+      name: open-helixlt-sdk
+      dependency: sdk
+      publication: public
+    - id: SUB-FAM-SOUNDS
+      name: open-helixlt-sounds
+      dependency: snd
+      publication: public
+    - id: SUB-FAM-FIRMWARE
+      name: open-helixlt-firmware
+      dependency: fw
+      publication: public

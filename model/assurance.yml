@@ -1,0 +1,174 @@
+schemaVersion: 3
+assurance:
+  controls:
+  - id: CTRL-FAM-PROVENANCE-SCAN
+    name: Provenance scan before push
+    category: provenance
+    description: Before each push of any repository its tree is scanned for vendor names, vendor strings, vendor
+      source-file names and vendor code addresses; a hit blocks the push until it is removed.
+  - id: CTRL-FAM-SPEC-REVIEW
+    name: Provenance review of the specifications
+    category: provenance
+    description: Every specification is reviewed against the provenance rules before it is published.
+  - id: CTRL-FAM-POLICY-TESTS
+    name: Repository policy tests
+    category: provenance
+    description: Each code repository's repo-policy tests check licence fields, recorded dependencies, vendor names
+      and the absence of firmware, content and vendor build files.
+  - id: CTRL-FAM-LICENCE-CHECK
+    name: Licence check in CI
+    category: verification
+    description: cargo-deny checks every dependency against the licence allow-list of its repository.
+  - id: CTRL-FAM-SIM-SWEEP
+    name: Simulator power-cut sweep before a device write
+    category: verification
+    description: The update client refuses a device write without a recorded simulator sweep, with a power cut before
+      every request and inside every chunk, and a complete simulator run, for the same package.
+  - id: CTRL-FAM-WRITE-GATE
+    name: Owner write gate
+    category: safety
+    description: A write to a unit needs the risk flag, a log, a clean device lint, exactly one attached unit and the
+      owner typing the confirmation with the package checksum.
+  - id: CTRL-FAM-STAGED-LOAD
+    name: Staged first load
+    category: safety
+    description: The first loads follow the stages of docs/safety.md, each with the owner's decision and a recovery
+      path tested on the unit before the project's own host firmware.
+  - id: CTRL-FAM-MODEL-CHECK
+    name: Family model check in CI
+    category: verification
+    description: CI validates the family model with the five composed models at the product tier and checks the
+      Markdown and its links.
+  risks:
+  - id: RISK-FAM-VENDOR-LEAK
+    title: Vendor material reaches a repository
+    statement: Knowledge about the maker's firmware leaks into specifications, code, tests, documentation or history as
+      vendor strings, names, addresses, content or code, or as a fact that does not name its origin.
+    status: open
+    likelihood: medium
+    impact: high
+    response: mitigate
+    owner: ACT-FAM-OWNER
+    appliesTo:
+    - FU-FAM-PROVENANCE
+    - FU-FAM-SPECS
+    relatedControls:
+    - CTRL-FAM-PROVENANCE-SCAN
+    - CTRL-FAM-SPEC-REVIEW
+    - CTRL-FAM-POLICY-TESTS
+  - id: RISK-FAM-LICENCE
+    title: Incompatible licence enters a repository
+    statement: A dependency or imported piece under a licence the repository may not use (GPL-2.0-only, non-free,
+      personal-use content) is added.
+    status: open
+    likelihood: low
+    impact: medium
+    response: mitigate
+    owner: ACT-FAM-OWNER
+    appliesTo:
+    - FU-FAM-PROVENANCE
+    relatedControls:
+    - CTRL-FAM-LICENCE-CHECK
+    - CTRL-FAM-POLICY-TESTS
+  - id: RISK-FAM-UNIT-BRICK
+    title: A unit is left without software recovery
+    statement: Which host copy the resident loader starts is unknown; an own host image that hangs before it offers
+      update mode, or a panel record whose reported version differs from its header, could leave the unit without a
+      software recovery path.
+    status: open
+    likelihood: medium
+    impact: high
+    response: mitigate
+    owner: ACT-FAM-OWNER
+    appliesTo:
+    - FU-FAM-SAFETY
+    relatedControls:
+    - CTRL-FAM-SIM-SWEEP
+    - CTRL-FAM-WRITE-GATE
+    - CTRL-FAM-STAGED-LOAD
+  - id: RISK-FAM-IRREVERSIBLE
+    title: An irreversible write on a unit
+    statement: Code writes one-time-programmable memory, the loader's flash, eMMC permanent write-protect or
+      one-time configuration fields, or the owner's presets and per-unit data.
+    status: open
+    likelihood: low
+    impact: high
+    response: mitigate
+    owner: ACT-FAM-OWNER
+    appliesTo:
+    - FU-FAM-SAFETY
+    relatedControls:
+    - CTRL-FAM-SIM-SWEEP
+    - CTRL-FAM-STAGED-LOAD
+  - id: RISK-FAM-SPECS-UNVERIFIED
+    title: Specifications not yet checked on a unit
+    statement: Every hardware fact in the specifications is unverified, so the simulator's board and the SDK's board
+      support may share the same mistake, and firmware that passes the simulator can fail on a unit.
+    status: open
+    likelihood: medium
+    impact: high
+    response: mitigate
+    owner: ACT-FAM-OWNER
+    appliesTo:
+    - FU-FAM-SPECS
+    relatedControls:
+    - CTRL-FAM-STAGED-LOAD
+  - id: RISK-FAM-AI-DECIDES
+    title: Decisions and requirement approvals made by AI agents are wrong
+    statement: 'Under the AI decides option (ADR-FAM-MODEL-TIER), AI agents accept decisions and approve requirements
+      of this model without a person''s review first; a wrong design choice, or a requirement approved with a
+      wrong or weakened meaning, then stands in the model and the code until the owner audits it.'
+    status: accepted
+    likelihood: medium
+    impact: medium
+    response: accept
+    rationale: 'Every record an AI agent makes is listed as an acceptance.ai_decided warning for the owner''s
+      audit; risks, threat scenarios, tier and information-class decisions and the tier decision itself stay
+      accepted by a person only; the owner turns the option off with AI decides: no in ADR-FAM-MODEL-TIER.'
+    acceptedBy:
+      actor: '@labeth'
+      role: owner
+      date: '2026-12-13'
+      statement: 'RISK-FAM-AI-DECIDES is accepted by the owner on 2026-12-13, in conversation; an AI agent wrote it down. The owner allowed AI agents to take decisions, by a risk-based decision.'
+      independence: other-person
+  controlVerifications:
+  - id: CV-FAM-PROVENANCE-SCAN
+    controlRef: CTRL-FAM-PROVENANCE-SCAN
+    method: audit
+    status: not-run
+    owner: ACT-FAM-OWNER
+  - id: CV-FAM-SPEC-REVIEW
+    controlRef: CTRL-FAM-SPEC-REVIEW
+    method: audit
+    status: not-run
+    owner: ACT-FAM-OWNER
+  - id: CV-FAM-MODEL-CHECK
+    controlRef: CTRL-FAM-MODEL-CHECK
+    method: test
+    status: not-run
+    owner: ACT-FAM-OWNER
+  - id: CV-FAM-POLICY-TESTS
+    controlRef: CTRL-FAM-POLICY-TESTS
+    method: test
+    status: not-run
+    owner: ACT-FAM-OWNER
+  - id: CV-FAM-LICENCE-CHECK
+    controlRef: CTRL-FAM-LICENCE-CHECK
+    method: test
+    status: not-run
+    owner: ACT-FAM-OWNER
+  - id: CV-FAM-SIM-SWEEP
+    controlRef: CTRL-FAM-SIM-SWEEP
+    method: test
+    status: not-run
+    owner: ACT-FAM-OWNER
+  - id: CV-FAM-WRITE-GATE
+    controlRef: CTRL-FAM-WRITE-GATE
+    method: test
+    status: not-run
+    owner: ACT-FAM-OWNER
+  - id: CV-FAM-STAGED-LOAD
+    controlRef: CTRL-FAM-STAGED-LOAD
+    method: audit
+    status: not-run
+    owner: ACT-FAM-OWNER

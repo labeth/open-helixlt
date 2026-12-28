@@ -1,0 +1,183 @@
+schemaVersion: 3
+lintRun:
+  id: open-helixlt-family
+  mode: strict
+  catalogRef: ./catalog.yml
+requirements:
+- id: REQ-FAM-001
+  title: One project of composed repositories
+  text: The open-helixlt family shall compose the published model of every repository of the project in the family
+    model.
+  status: approved
+  realizes:
+  - CAP-FAM-OPEN-FIRMWARE
+  category: functional
+  appliesTo:
+  - FU-FAM-GOVERNANCE
+  - FU-FAM-REPOSITORIES
+  verificationMethods:
+  - inspection
+  verificationCriteria: The family model declares a dependency and a subsystem for each of the five repositories and
+    validates at the product tier with zero errors.
+- id: REQ-FAM-002
+  title: No vendor material
+  text: The open-helixlt family shall keep vendor material out of every repository, publishing each
+    interoperation literal only in a reviewed table.
+  status: approved
+  realizes:
+  - CAP-FAM-PROVENANCE
+  category: constraint
+  appliesTo:
+  - FU-FAM-PROVENANCE
+  - FU-FAM-SPECS
+  verificationMethods:
+  - inspection
+  - test
+  notes: 'On 28 December 2026 the owner allowed facts learnt from the maker''s firmware, package or program, tables
+    among them, where the text names that origin (docs/publication-blockers.md). AI approved: claude-opus-5-6 2026-12-28'
+  verificationCriteria: No vendor code, file, symbol or source-file name, codename or content in any repository, and no string but the reviewed interoperation literals; a fact learnt from the maker's firmware, package or program names that origin and is kept to what our programs need; each repository's policy tests and the pre-push scan pass; the
+    specifications have a recorded provenance review.
+- id: REQ-FAM-003
+  title: One licence
+  text: The open-helixlt family shall license every repository under GPL-3.0-or-later, except the run-time parts of
+    the toolchain that are linked into the programs it builds, and the firmware's start-up file derived from them, and
+    the crate sim-core of open-sharc-sim, which are MIT.
+  status: approved
+  realizes:
+  - CAP-FAM-PROVENANCE
+  category: constraint
+  appliesTo:
+  - FU-FAM-PROVENANCE
+  verificationMethods:
+  - inspection
+  - test
+  verificationCriteria: Each repository's LICENSE and package licence fields match; cargo-deny accepts only the
+    licences its repository may use; every dependency is recorded in its third-party table.
+- id: REQ-FAM-004
+  title: Verified in simulation only
+  text: While the project is verified in simulation only, the open-helixlt family shall mark every result as
+    verified in simulation only.
+  status: approved
+  realizes:
+  - CAP-FAM-OPEN-FIRMWARE
+  category: constraint
+  appliesTo:
+  - FU-FAM-GOVERNANCE
+  verificationMethods:
+  - inspection
+  verificationCriteria: The README and the status document say that nothing from the project counts as tested on
+    a unit, and that results are verified in simulation or by tests only.
+- id: REQ-FAM-005
+  title: Specifications are the source
+  text: The open-helixlt family shall describe the board's hardware and interfaces in the specifications, with every
+    hardware fact marked UNVERIFIED until it is measured on a unit.
+  status: approved
+  realizes:
+  - CAP-FAM-SPECS
+  category: interface
+  appliesTo:
+  - FU-FAM-SPECS
+  verificationMethods:
+  - inspection
+  verificationCriteria: Specs 00-11 exist with UNVERIFIED headers; the simulator's board and the SDK's board support
+    cite spec sections for board facts.
+- id: REQ-FAM-006
+  title: Publication gate
+  text: While the repository is unreviewed, the open-helixlt family shall keep the repository private.
+  status: approved
+  realizes:
+  - CAP-FAM-PROVENANCE
+  category: constraint
+  appliesTo:
+  - FU-FAM-PROVENANCE
+  verificationMethods:
+  - inspection
+  verificationCriteria: Every repository is private until the owner records its provenance review. For open-sharc-toolchain the record is its docs/publication-blockers.md.
+- id: REQ-FAM-007
+  title: Owner decision before any write to a unit
+  text: The open-helixlt family shall write to a real unit only after its owner's explicit decision for that package
+    and that unit.
+  status: approved
+  realizes:
+  - CAP-FAM-SAFE-DEPLOYMENT
+  category: safety
+  appliesTo:
+  - FU-FAM-SAFETY
+  verificationMethods:
+  - inspection
+  - test
+  verificationCriteria: The update client writes to a device only with the risk flag, a log, a clean device lint and
+    the typed confirmation; the firmware builds simulator packages only.
+- id: REQ-FAM-008
+  title: Simulator first
+  text: The open-helixlt family shall install every package in the simulator, with a power cut at every step of the
+    update, before it is installed on a unit.
+  status: approved
+  realizes:
+  - CAP-FAM-SAFE-DEPLOYMENT
+  category: safety
+  appliesTo:
+  - FU-FAM-SAFETY
+  - FU-FAM-REPOSITORIES
+  verificationMethods:
+  - test
+  verificationCriteria: The update client refuses a device write without a recorded clean power-cut sweep and a
+    complete simulator run for the same package.
+- id: REQ-FAM-009
+  title: The unit stays recoverable
+  text: The open-helixlt family shall keep the unit's update mode reachable.
+  status: approved
+  realizes:
+  - CAP-FAM-SAFE-DEPLOYMENT
+  category: safety
+  appliesTo:
+  - FU-FAM-SAFETY
+  verificationMethods:
+  - inspection
+  - test
+  verificationCriteria: The firmware performs the start-up partition check of spec 09 section 2.1 and offers the
+    update service of spec 08 section 7; the simulator's power-cut sweep shows every cut recoverable.
+- id: REQ-FAM-010
+  title: Staged first load
+  text: When a package of the project is first loaded onto a unit, the open-helixlt family shall follow the staged
+    first-load plan.
+  status: approved
+  realizes:
+  - CAP-FAM-SAFE-DEPLOYMENT
+  category: safety
+  appliesTo:
+  - FU-FAM-SAFETY
+  verificationMethods:
+  - inspection
+  verificationCriteria: Each stage of docs/safety.md has passed, with the owner's decision recorded, before the next
+    starts; a firmware-independent recovery path is tested on the unit before stage 4.
+- id: REQ-FAM-011
+  title: No irreversible writes
+  text: The open-helixlt family shall not write the resident boot loader, one-time-programmable memory, the eMMC's
+    permanent write protection or the owner's presets and settings.
+  status: approved
+  realizes:
+  - CAP-FAM-SAFE-DEPLOYMENT
+  category: safety
+  appliesTo:
+  - FU-FAM-SAFETY
+  verificationMethods:
+  - inspection
+  - test
+  verificationCriteria: No code of the project writes the loader flash, OTP, eMMC write protection or the user
+    volumes; the simulator flags any such access.
+- id: REQ-FAM-012
+  title: Sounds without a firmware update
+  text: The open-helixlt family shall let a user add a sound to a unit without a firmware update.
+  status: approved
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  realizes:
+  - CAP-FAM-OPEN-FIRMWARE
+  category: functional
+  appliesTo:
+  - FU-FAM-REPOSITORIES
+  verificationMethods:
+  - inspection
+  - test
+  verificationCriteria: In the simulator, Sound Studio builds a sound, uploads it to a running unit and the unit plays it; the
+    firmware image is unchanged.

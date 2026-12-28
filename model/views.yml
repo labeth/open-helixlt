@@ -1,0 +1,30 @@
+schemaVersion: 3
+views:
+- id: VIEW-FAMILY
+  kind: architecture-intent
+  roots:
+  - FG-FAM
+- id: VIEW-FAMILY-TRACEABILITY
+  kind: traceability
+  roots:
+  - FU-FAM-SAFETY
+  - FU-FAM-PROVENANCE
+  maxDepth: 1
+design:
+  id: DESIGN-OPEN-HELIXLT
+  title: open-helixlt family architecture
+  functionalGroups:
+  - id: FG-FAM
+    views:
+      architecture_intent:
+        title: The project as a system of systems
+        narrative: Five repositories with their own models, held together by the specifications in our own words, the
+          provenance and licence rules, and the safety rules for anything that can reach a unit.
+  functionalUnits:
+  - id: FU-FAM-SAFETY
+    group: FG-FAM
+    views:
+      traceability:
+        title: Safety requirements to the repositories' capabilities
+        narrative: Each family safety requirement realizes the family's safe-deployment capability and is linked to
+          the SDK's and the firmware's safety capabilities.

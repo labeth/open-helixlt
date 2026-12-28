@@ -1,0 +1,55 @@
+# Static checks (scripts/lint.sh, docs/static-analysis.md): spelling, shell, Python, workflows.
+# Markdown structure (markdownlint, config in .markdownlint-cli2.yaml) and every relative link
+# and heading anchor (scripts/check-links.py). External links are not fetched.
+name: docs
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: true
+# with this shell a step fails when any command of a pipe fails
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  markdown:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444   # v5
+        with:
+          node-version: '22'
+      - name: markdownlint
+        run: npx --yes markdownlint-cli2@0.18.1
+      - name: Relative links and anchors
+        run: python3 scripts/check-links.py
+      - name: No private matter in a file
+        run: python3 scripts/check-private.py
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5
+        with:
+          persist-credentials: false
+      - uses: taiki-e/install-action@4fead11d320dd82fe0017341561c0da863a5896b   # v2
+        with:
+          tool: typos@1.40.0
+      - name: actionlint (a Go tool; the module checksum database verifies the pinned version)
+        run: |
+          go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.7
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+      - name: ruff
+        run: pipx install ruff==0.17.8
+      - name: typos, shellcheck, ruff, actionlint
+        env:
+          LINT_STRICT: '1'
+        run: scripts/lint.sh typos shell python actions

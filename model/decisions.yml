@@ -1,0 +1,151 @@
+schemaVersion: 3
+decisions:
+- id: ADR-FAM-MODEL-TIER
+  title: The family model is held to the product life-cycle tier
+  status: accepted
+  date: '2026-11-27'
+  context: 'Owner decision: every repository''s engineering model is held to the product life-cycle tier. The family
+    model composes the five repositories'' models, all at the product tier with the foundation and security bundles,
+    and a product-tier model refuses a dependency below its tier.'
+  decision: 'engmod.yml declares the product tier with this decision as its tier decision, and requirement links
+    are strict. The family requirements realize the family capabilities and are implemented by the documentation
+    of this repository (its TRLC-LINKS markers); links to the composed repositories'' capabilities stay claimed
+    until the owner reviews them. The security bundle commits the model to control and risk records for what crosses
+    its boundaries: vendor material into a repository, and a package onto a unit.
+
+
+    Tier: Product
+
+
+    Bundles: Foundation, Security
+
+
+    AI decides: yes
+
+    AI decides risk: RISK-FAM-AI-DECIDES
+
+    '
+  acceptedBy:
+    actor: '@labeth'
+    role: owner
+    date: '2026-12-13'
+    statement: 'ADR-FAM-MODEL-TIER, with its lines AI decides: yes and AI decides risk: RISK-FAM-AI-DECIDES, is accepted
+      by the owner on 2026-12-13, in conversation; an AI agent wrote it down. The owner allowed AI agents to take decisions, by a risk-based decision.'
+    independence: other-person
+  consequences:
+  - A repository that joins the family joins at the product tier.
+  - Each repository's architecture decisions stay in its own decision log; this log holds only decisions about the
+    family as a whole and its model.
+  - 'The AI decides option of engineering-model-go (v0.18.0 and later) is on while RISK-FAM-AI-DECIDES stays accepted
+    by the owner: an AI agent may accept a decision (acceptedBy role ai-decides, independence same-model) and
+    approve a requirement (a notes line AI approved: <agent> <YYYY-MM-DD>); each such record is an
+    acceptance.ai_decided warning the owner audits. Risks, threat scenarios, tier and information-class decisions
+    and this decision stay accepted by a person. AI decides: no, with the owner accepting this decision again,
+    turns the option off.'
+- id: ADR-FAM-UMBRELLA-REPO
+  title: One documentation repository for the family
+  status: accepted
+  date: '2026-11-26'
+  context: The project is split into five code repositories. Rules that hold for all of them (provenance,
+    licences, safety, set-up) and the specifications they all implement need one home.
+  decision: open-helixlt holds the specifications, the cross-cutting documentation and the family model, and no
+    code, as open-dso does for the oscilloscope family.
+  consequences:
+  - The repositories' CONTRIBUTING files repeat the part of the shared rules that concerns them and point here.
+- id: ADR-FAM-ONE-LICENCE
+  title: Every repository of the family is GPL-3.0-or-later
+  status: accepted
+  date: '2026-12-24'
+  context: 'The simulator, the SDK and this repository were MIT, the sound layer and the firmware GPL. One licence for
+    all of it saves questions about which code may go where.'
+  decision: Every repository is GPL-3.0-or-later. Own parts under another licence are only the run-time parts of the
+    toolchain that are linked into the programs it builds, and the crate sim-core of open-sharc-sim, both MIT. Third-party
+    code keeps its own licence and notices.
+  acceptedBy:
+    actor: claude
+    role: ai-decides
+    date: '2026-12-24'
+    statement: 'Accepted by an AI agent, not by the owner. The owner chose GPL version 3 for the project on
+      2026-12-22 and asked on 2026-12-24 for the same licence in all repositories. The two MIT exceptions, "or later"
+      and the rule on third-party code are that agent''s reading.'
+    independence: same-model
+  consequences:
+  - Code may move between the repositories without a question of licence.
+  - A program that includes the SDK or the sound layer is GPL-3.0-or-later too.
+- id: ADR-FAM-PUBLIC-SPECS-OPAQUE-CONTENT
+  title: The public specifications treat the manufacturer's content records as opaque
+  status: accepted
+  date: '2026-11-26'
+  context: The update package carries the manufacturer's DSP code, model descriptions, artwork and factory data
+    next to the records an open firmware must handle. Describing the internal formats of those records is neither
+    hardware description nor an interface the project uses, and would invite reuse of vendor content.
+  decision: The public specifications name those records, give their partitions and require tools to copy them whole;
+    they do not describe their internal formats, nor the protocols between the manufacturer's own components. Where
+    the removal leaves a gap a firmware author needs, the specification states a requirement on the hardware or
+    the interface instead.
+  consequences:
+  - An open firmware brings its own DSP code, block descriptions, graphics and host-DSP protocol.
+  - Tools that rebuild packages keep those records byte for byte from the owner's package.
+- id: ADR-FAM-NOMINATIVE-NAMES
+  title: Vendor and product names in open-helixlt only, as product identification and interop literals
+  status: accepted
+  date: '2026-11-27'
+  context: The specifications describe one product, which a reader has to be able to identify, and a few interop
+    literals (USB strings of spec 08 section 2) that a host or firmware must match exactly. The code repositories
+    forbid vendor names entirely. A specs repository naming its target, like open-dho1000 names its instrument,
+    is nominative use.
+  decision: 'Scope: open-helixlt only. The vendor and product names appear there only to identify the target hardware
+    (with the trademark notice in README.md) and as interop literals a host must match; every occurrence is kept
+    in the reviewed list in docs/owner-review.md, and a new occurrence is added there with its reason before it
+    is merged. The code repositories keep their stricter rule: no vendor or vendor-product names (repo-policy
+    test no_vendor_names), with one exception since 2026-12-27, after the owner had answered that the names may be used:
+    the notice on affiliation and trademarks, word for word, in the README of each repository and in Sound Studio.'
+  consequences:
+  - The provenance scan reports these occurrences as known; any occurrence not in the reviewed list is a finding.
+  - The USB strings are in the owner's review (docs/owner-review.md).
+- id: ADR-FAM-BASE-AND-LIBRARY
+  title: A base firmware, loadable sounds and Sound Studio
+  status: accepted
+  date: '2026-12-22'
+  acceptedBy:
+    actor: claude-opus-5-6
+    role: ai-decides
+    date: '2026-12-22'
+    statement: 'Decided by an AI agent under the AI decides option. The owner asked on 2026-12-22 for a base with
+      the core and the update, a library of sounds that are added and removed over USB, and a studio in which sounds
+      are written in Faust or C; without a server, with sharing, the simulator first, and without compatibility with
+      earlier versions. Which repository holds what is an AI agent''s choice. Options: a new repository for the studio
+      and the library (one more to keep in step); all of it in the firmware repository (the sounds would then need the
+      firmware to build); studio, module compiler and library in open-helixlt-sounds, loader and base in
+      open-helixlt-firmware (chosen).'
+    independence: same-model
+  context: 'Effects and instruments were compiled into the firmware, and a separate browser editor changed their settings. A
+    new sound meant a new firmware and an update of the unit.'
+  decision: 'The firmware is a base without sounds: update service, user interface, audio engine and module loader. Each sound
+    is a module file. open-helixlt-sounds holds the format, the compiler soundc, the library and Sound Studio, a web
+    page that also runs as a native program; it replaces the editor and has no server. Everything is developed and
+    tested in the simulator.'
+  consequences:
+  - 'open-helixlt-sounds docs/sound-modules.md is the contract between the two repositories.'
+  - 'Presets, formats and interfaces from before this date are deleted, not converted.'
+  - 'Users run code of other people on the unit''s DSPs; the risks are recorded as proposed in the models of both
+    repositories and wait for the owner.'
+- id: ADR-FAM-FACT-ORIGINS
+  title: Every fact names the kind of its origin
+  status: accepted
+  date: '2026-12-24'
+  acceptedBy:
+    actor: claude-opus-5-6
+    role: ai-decides
+    date: '2026-12-24'
+    statement: 'Decided by an AI agent under the AI decides option; not seen by the owner.
+      Options: leave the origin out (a reader takes an unsourced fact for a public one); mark only new facts; mark every fact by the kind of its origin, piece by piece, and say so where it is not known any more (chosen).'
+  context: 'A reader has to tell a fact from a public manual from one that was learnt otherwise.'
+  decision: 'Every fact on the hardware or a protocol names the kind of its origin beside the fact, its table or its
+    section: public manual, measured on a unit, seen in the maker''s firmware, package or program, own choice, or origin not known any more. Nobody guesses an origin.'
+  consequences:
+  - 'The specifications are marked first; specs/README.md lists what is known for each.'
+  - 'Private files, addresses and copied code are neither named nor quoted.'
+  - 'On 28 December 2026 the owner allowed facts learnt from the maker''s firmware, package or program where the text names
+    that origin (docs/publication-blockers.md of each repository). Until then the rule was public sources only, and it was not
+    always kept.'

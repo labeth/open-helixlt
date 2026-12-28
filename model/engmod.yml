@@ -1,0 +1,88 @@
+schemaVersion: 3
+module:
+  path: github.com/labeth/open-helixlt/model@v0
+  version: v0.1.0
+  modelId: open-helixlt
+  title: open-helixlt family engineering model
+  introduction: 'The open Helix LT project as a system of systems: the whole-unit simulator, the SHARC toolchain,
+    the SDK, the sound layer and the firmware, held together by the specifications in our own words and the rules every
+    repository keeps: no vendor material, one licence, the simulator first, nothing on a real unit without its
+    owner''s decision, and a unit that is meant to stay recoverable.'
+  kind: system
+documents:
+  catalog: [catalog.yml]
+  requirements: [requirements.yml]
+  architecture: [architecture.yml]
+  behavior: [behavior.yml]
+  assurance: [assurance.yml]
+  compliance: [compliance.yml]
+  views: [views.yml]
+  decisions: [decisions.yml]
+dependencies:
+- alias: sim
+  path: github.com/labeth/open-helixlt-sim/model@v0
+  version: v0.1.0
+  publications:
+  - public
+- alias: tc
+  path: github.com/labeth/open-sharc-toolchain/model@v0
+  version: v0.1.0
+  publications:
+  - public
+- alias: sdk
+  path: github.com/labeth/open-helixlt-sdk/model@v0
+  version: v0.1.0
+  publications:
+  - public
+- alias: snd
+  path: github.com/labeth/open-helixlt-sounds/model@v0
+  version: v0.1.0
+  publications:
+  - public
+- alias: fw
+  path: github.com/labeth/open-helixlt-firmware/model@v0
+  version: v0.1.0
+  publications:
+  - public
+lifecycle:
+  tier: product
+  bundles:
+  - foundation
+  - security
+  tierDecision: ADR-FAM-MODEL-TIER
+requirementLinks: strict
+publications:
+- id: public
+  architecture:
+  - FG-FAM
+  - FU-FAM-GOVERNANCE
+  - FU-FAM-SPECS
+  - FU-FAM-PROVENANCE
+  - FU-FAM-SAFETY
+  - FU-FAM-REPOSITORIES
+  - ACT-FAM-OWNER
+  - ACT-FAM-CONTRIBUTOR
+  - ACT-FAM-UNIT
+  - CAP-FAM-OPEN-FIRMWARE
+  - CAP-FAM-SPECS
+  - CAP-FAM-PROVENANCE
+  - CAP-FAM-SAFE-DEPLOYMENT
+  - IF-FAM-SPECS
+  requirements:
+  - REQ-FAM-001
+  - REQ-FAM-002
+  - REQ-FAM-003
+  - REQ-FAM-004
+  - REQ-FAM-005
+  - REQ-FAM-006
+  - REQ-FAM-007
+  - REQ-FAM-008
+  - REQ-FAM-009
+  - REQ-FAM-010
+  - REQ-FAM-011
+  - REQ-FAM-012
+inferenceHints:
+  exclude:
+  - .github/**
+  - scripts/**
+health: {}

@@ -1,0 +1,90 @@
+# The family model (model/) composes the models of the five code repositories, which are checked out beside
+# this one. No job uses a secret (docs/ci.md). engdoc exits non-zero on any model error; warnings pass.
+name: model
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: model-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  EMG_COMMIT: 00d3f0ed0e1ac890475ecf0a38b512ed662c35fb   # engineering-model-go v0.22.0
+# with this shell a step fails when any command of a pipe fails
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  model:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5
+        with:
+          path: open-helixlt
+          persist-credentials: false
+          fetch-depth: 0   # enghealth check compares with the base revision
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5
+        with:
+          repository: labeth/open-helixlt-sim
+          path: open-helixlt-sim
+          persist-credentials: false
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5
+        with:
+          repository: labeth/open-sharc-toolchain
+          path: open-sharc-toolchain
+          persist-credentials: false
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5
+        with:
+          repository: labeth/open-helixlt-sdk
+          path: open-helixlt-sdk
+          persist-credentials: false
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5
+        with:
+          repository: labeth/open-helixlt-sounds
+          path: open-helixlt-sounds
+          persist-credentials: false
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5
+        with:
+          repository: labeth/open-helixlt-firmware
+          path: open-helixlt-firmware
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16   # v6
+        with:
+          go-version: '1.26.x'
+          cache: false
+      # Three tries: a module proxy lookup that times out is not a model error.
+      - name: Install engineering-model CLIs
+        run: |
+          for try in 1 2 3; do
+            ok=1
+            for c in engdoc engview engtrace enghealth; do
+              go install "github.com/labeth/engineering-model-go/cmd/$c@$EMG_COMMIT" || ok=0
+            done
+            [ $ok = 1 ] && break
+            [ $try = 3 ] && exit 1
+            sleep 15
+          done
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+          python3 -c 'import yaml' || python3 -m pip install --user --break-system-packages pyyaml
+      - name: Model workspace (the five composed models)
+        run: open-helixlt/scripts/workspace.sh . | sed 's/^export //' >> "$GITHUB_ENV"
+      - name: Validate the model and render its documentation
+        run: open-helixlt/scripts/check-model.sh
+      - name: Code health at tier product (the scripts the model scans; health block in model/engmod.yml)
+        working-directory: open-helixlt
+        env:
+          BASE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          enghealth scan --model model/engmod.yml --fail-on-error --format text
+          if [ -n "$BASE_SHA" ] && git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null; then
+            enghealth check --model model/engmod.yml --base "$BASE_SHA" --head HEAD
+          fi
+      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4   # v5
+        if: always()
+        with:
+          name: family-model-docs
+          path: open-helixlt/model/generated

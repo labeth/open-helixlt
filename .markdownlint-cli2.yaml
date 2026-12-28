@@ -1,0 +1,15 @@
+# Markdown style: structure checks only. Long lines, tables and inline comments (the model's
+# ENGMODEL / TRLC markers) are deliberate.
+config:
+  default: true
+  MD013: false          # line length: prose is wrapped by hand, tables are long
+  MD033: false          # inline HTML: none but the marker comments
+  MD024:
+    siblings_only: true # repeated subsection names under different parents
+  MD036: false          # emphasis used as a label
+  MD060: false          # table column alignment
+  MD038: false          # code spans with significant spaces (USB strings)
+globs:
+  - "**/*.md"
+ignores:
+  - "model/generated/**"

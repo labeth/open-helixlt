@@ -1,0 +1,183 @@
+schemaVersion: 3
+behavior:
+  relationships:
+  - type: contains
+    from: FG-FAM
+    to: FU-FAM-GOVERNANCE
+  - type: contains
+    from: FG-FAM
+    to: FU-FAM-SPECS
+  - type: contains
+    from: FG-FAM
+    to: FU-FAM-PROVENANCE
+  - type: contains
+    from: FG-FAM
+    to: FU-FAM-SAFETY
+  - type: contains
+    from: FG-FAM
+    to: FU-FAM-REPOSITORIES
+  - type: interacts_with
+    from: ACT-FAM-OWNER
+    to: IF-FAM-MODEL
+  - type: interacts_with
+    from: ACT-FAM-OWNER
+    to: IF-FAM-SAFETY-RULES
+  - type: interacts_with
+    from: ACT-FAM-CONTRIBUTOR
+    to: IF-FAM-PROVENANCE-RULES
+  - type: interacts_with
+    from: ACT-FAM-CONTRIBUTOR
+    to: IF-FAM-SPECS
+  - type: interacts_with
+    from: ACT-FAM-UNIT
+    to: IF-FAM-SAFETY-RULES
+  - type: depends_on
+    from: sim::FU-SIM-POLICY
+    to: IF-FAM-PROVENANCE-RULES
+    description: 'provenance and licence policy tests: check the family rules in this repository'
+  - type: depends_on
+    from: tc::FU-TC-POLICY
+    to: IF-FAM-PROVENANCE-RULES
+    description: 'provenance and licence policy tests: check the family rules in this repository'
+  - type: depends_on
+    from: sdk::FU-SDK-POLICY
+    to: IF-FAM-PROVENANCE-RULES
+    description: 'provenance and licence policy tests: check the family rules in this repository'
+  - type: depends_on
+    from: snd::FU-SND-POLICY
+    to: IF-FAM-PROVENANCE-RULES
+    description: 'provenance and licence policy tests: check the family rules in this repository'
+  - type: depends_on
+    from: fw::FU-FW-POLICY
+    to: IF-FAM-PROVENANCE-RULES
+    description: 'provenance and licence policy tests: check the family rules in this repository'
+  - type: depends_on
+    from: snd::FU-SND-CONV
+    to: IF-FAM-PROVENANCE-RULES
+    description: 'licence metadata on user content, as the family rules require'
+  - type: depends_on
+    from: FU-FAM-SAFETY
+    to: sdk::IF-SDK-UPDATE-CLI
+    description: 'write gate and simulator power-cut sweep'
+  - type: depends_on
+    from: FU-FAM-SAFETY
+    to: sdk::IF-SDK-PACKAGE
+    description: 'package lints: panel version, code protection, placeholders'
+  - type: depends_on
+    from: FU-FAM-SAFETY
+    to: sim::IF-USBIP
+    description: 'the simulated unit the update client sweeps'
+  - type: depends_on
+    from: FU-FAM-SAFETY
+    to: sim::IF-FIRMWARE-LOAD
+    description: 'the board firmware runs on before any unit'
+  - type: depends_on
+    from: fw::FU-FW-HOST-M4
+    to: IF-FAM-SAFETY-RULES
+    description: 'start-up check and update mode in the firmware, as the safety contract defines them'
+  - type: depends_on
+    from: sim::FU-BOARD
+    to: IF-FAM-SPECS
+    description: 'board wiring from the specifications'
+  - type: depends_on
+    from: sdk::FU-SDK-BSP
+    to: IF-FAM-SPECS
+    description: 'board support from the specifications'
+  flows:
+  - id: FLOW-FAM-CHANGE
+    title: A change to a repository of the family
+    kind: business
+    direction: internal
+    frequency: on-demand
+    sourceRef: ACT-FAM-CONTRIBUTOR
+    destinationRef: ACT-FAM-OWNER
+    description: A contributor writes a change from the specifications under the provenance and licence rules; the
+      owner reviews it through the family model and decides.
+    entry:
+    - read-rules
+    exits:
+    - owner-decides
+    steps:
+    - id: read-rules
+      kind: user_action
+      ref: FU-FAM-PROVENANCE
+      sourceRef: ACT-FAM-CONTRIBUTOR
+      interfaceRef: IF-FAM-PROVENANCE-RULES
+      action: Read the provenance and licence rules that apply to the change.
+      dataIn:
+      - DO-FAM-RULE
+      next:
+      - read-specs
+    - id: read-specs
+      kind: user_action
+      ref: FU-FAM-SPECS
+      sourceRef: ACT-FAM-CONTRIBUTOR
+      interfaceRef: IF-FAM-SPECS
+      action: Write the change from the specification sections it cites.
+      dataIn:
+      - DO-FAM-SPEC-SECTION
+      next:
+      - owner-decides
+    - id: owner-decides
+      kind: decision
+      ref: FU-FAM-GOVERNANCE
+      sourceRef: ACT-FAM-OWNER
+      interfaceRef: IF-FAM-MODEL
+      action: The owner reviews the requirements, decisions and open items of the change in the family model and
+        decides.
+      dataOut:
+      - DO-FAM-DECISION
+  - id: FLOW-FAM-FIRST-LOAD
+    title: Firmware onto a unit, simulator first
+    kind: control
+    direction: outbound
+    frequency: on-demand
+    sourceRef: ACT-FAM-OWNER
+    destinationRef: ACT-FAM-UNIT
+    description: A package reaches a unit only after it ran on the simulated board, passed the package lints and the
+      owner decided to load it; the unit is meant to stay recoverable.
+    entry:
+    - owner-decides-load
+    exits:
+    - update-unit
+    steps:
+    - id: owner-decides-load
+      kind: decision
+      ref: FU-FAM-SAFETY
+      sourceRef: ACT-FAM-OWNER
+      interfaceRef: IF-FAM-SAFETY-RULES
+      action: The owner decides, under the update and recovery contract, that this package may reach this unit.
+      dataIn:
+      - DO-FAM-RULE
+      dataOut:
+      - DO-FAM-DECISION
+      next:
+      - run-in-simulator
+    - id: run-in-simulator
+      kind: system_action
+      ref: FU-FAM-SAFETY
+      destinationRef: sim::FU-CLI
+      interfaceRef: sim::IF-FIRMWARE-LOAD
+      action: Run the package on the simulated board first.
+      dataIn:
+      - DO-FAM-UPDATE-PACKAGE
+      next:
+      - lint-package
+    - id: lint-package
+      kind: security_check
+      ref: FU-FAM-SAFETY
+      destinationRef: sdk::FU-SDK-HXPKG
+      interfaceRef: sdk::IF-SDK-PACKAGE
+      action: Refuse a package that fails the lints (panel version, code protection, placeholders).
+      dataIn:
+      - DO-FAM-UPDATE-PACKAGE
+      next:
+      - update-unit
+    - id: update-unit
+      kind: integration_call
+      ref: FU-FAM-SAFETY
+      destinationRef: sdk::FU-SDK-HXUPDATE
+      interfaceRef: sdk::IF-SDK-UPDATE-CLI
+      action: The owner's update client writes the package under its explicit, logged confirmation.
+      dataOut:
+      - DO-FAM-UPDATE-PACKAGE
