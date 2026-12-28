@@ -24,7 +24,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
   <a class="brand" href="./"><img src="img/favicon.svg" alt="" width="28" height="28">open-helixlt</a>
-  <nav aria-label="Page"><a href="#studio">Studio</a><a href="#sounds">Sounds</a><a href="#firmware">Firmware</a><a href="#build">How it is built</a><a href="#safety">Safety</a><a href="https://github.com/labeth/open-helixlt">GitHub</a></nav>
+  <nav aria-label="Page"><a href="#studio">Studio</a><a href="#sounds">Sounds</a><a href="#firmware">Firmware</a><a href="#build">Build</a><a href="#safety">Safety</a><a href="https://github.com/labeth/open-helixlt">GitHub</a></nav>
 </div></header>
 <main id="main">
 <section class="open">
@@ -52,11 +52,11 @@
 </div></section>
 <section class="band" id="studio"><div class="wrap">
   <div class="head"><h2>Make a sound by looking at it</h2><p>Sound Studio shows what a sound is made of. Press a part to read what it does, listen on any wire between two parts, and pick what should change: darker, rougher, an echo, a second voice. The code is there when you want it. For now it runs on Linux and is built from source; there is no download yet.</p></div>
-  <figure class="shot"><a href="img/picture.webp" aria-label="Open the full picture of Sound Studio"><picture><source media="(max-width: 700px)" srcset="img/picture-near.webp" width="900" height="421"><img src="img/picture.webp" width="1800" height="1125" alt="Sound Studio with a wah opened as a picture: the guitar goes into a filter that a part measuring how hard the string is hit opens and closes"></picture></a></figure>
+  <figure class="shot"><a href="img/picture.webp"><picture><source media="(max-width: 700px)" srcset="img/picture-near.webp" width="900" height="266"><img src="img/picture.webp" width="1800" height="1125" alt="Sound Studio with a wah opened as a picture: the guitar goes into a filter that a part measuring how hard the string is hit opens and closes"></picture></a><figcaption><strong>Create.</strong> A wah, opened as a picture. Press any picture here to see all of it.</figcaption></figure>
   <div class="shots">
-    <figure class="shot"><a href="img/library.webp" aria-label="Open the full picture of the sound library"><img src="img/library-near.webp" width="1000" height="625" loading="lazy" alt="A list of drives and the knobs of Dual Drive"></a><figcaption><strong>Library.</strong> Every sound has a picture made from its own output.</figcaption></figure>
-    <figure class="shot"><a href="img/preset.webp" aria-label="Open the full picture of a preset"><img src="img/preset-near.webp" width="1000" height="625" loading="lazy" alt="A chain of five sounds from Auto Swell to Shimmer"></a><figcaption><strong>Presets.</strong> Chains for guitar, keys and drums, with eight snapshots and a job for every footswitch.</figcaption></figure>
-    <figure class="shot"><a href="img/practice.webp" aria-label="Open the full picture of the practice page"><img src="img/practice-near.webp" width="1000" height="625" loading="lazy" alt="The chords of Amazing Grace as rows of notes with tempo and strumming"></a><figcaption><strong>Practice.</strong> Pick a song, play along, and see which notes you hit.</figcaption></figure>
+    <figure class="shot"><a href="img/library.webp"><img src="img/library-near.webp" width="1000" height="625" loading="lazy" alt="A list of drives and the knobs of Dual Drive"></a><figcaption><strong>Library.</strong> Every sound has a picture made from its own output.</figcaption></figure>
+    <figure class="shot"><a href="img/preset.webp"><img src="img/preset-near.webp" width="1000" height="624" loading="lazy" alt="A chain of five sounds from Auto Swell to Shimmer"></a><figcaption><strong>Presets.</strong> Chains for guitar, keys and drums, with eight snapshots and a job for every footswitch.</figcaption></figure>
+    <figure class="shot"><a href="img/practice.webp"><img src="img/practice-near.webp" width="1000" height="624" loading="lazy" alt="The chords of Amazing Grace as rows of notes with tempo and strumming"></a><figcaption><strong>Practice.</strong> Pick a song, play along, and see which notes you hit.</figcaption></figure>
   </div>
 </div></section>
 <section class="band on" id="sounds"><div class="wrap stack">
@@ -82,12 +82,12 @@
 <section class="band" id="firmware"><div class="wrap">
   <div class="head"><h2>What works in the simulator, and what is missing</h2><p>Everything here has been tested in the simulator only. No figure for loudness, timing or load comes from a real unit, and no pin or audio jack has been measured on one.</p></div>
   <dl class="facts">
-    <div><dt><span class="state">Works in the simulator</span> Audio chains, presets and MIDI</dt><dd>In the simulator, both audio processors run up to a full chain of sounds with presets, footswitches and MIDI. Sounds load over USB and can be changed while the unit plays.</dd></div>
-    <div><dt><span class="state">Works in the simulator</span> USB drive and update mode</dt><dd>In the simulator, the unit acts as a USB drive for sounds and presets, and enters update mode so firmware can be replaced over USB.</dd></div>
-    <div><dt><span class="state">Switched off</span> Headphones, S/PDIF and USB sound</dt><dd>All three stay switched off until their pins are measured on a real unit. Send outputs are silent, and over USB a computer receives only dry guitar.</dd></div>
-    <div><dt><span class="state">Not replaced</span> Panel controller</dt><dd>The chip for the knobs, switches and footswitch rings keeps the maker's firmware. Replacing it is left out at first because a wrong panel image can block update mode.</dd></div>
-    <div><dt><span class="state">Simulator only</span> Loudness guard and real jacks</dt><dd>A guard turns down, cuts or switches off what is too loud, shown in the simulator only. How loud the jacks are is not known, so outputs stay locked 42 dB below full level in the code.</dd></div>
-    <div><dt><span class="state">Unfinished</span> Guitar to MIDI and remaining gaps</dt><dd>Guitar to MIDI is experimental and does not reach all of its targets yet. Five of the 189 effects, amplifiers and cabinets that were compared with the PC still differ by more than is allowed, and Sound Studio has not been built for Windows or macOS yet.</dd></div>
+    <div><dt><span class="state ok">Works in the simulator</span> Audio chains, presets and MIDI</dt><dd>Both audio processors run up to a full chain of sounds with presets, footswitches and MIDI. Sounds load over USB and can be changed while the unit plays.</dd></div>
+    <div><dt><span class="state ok">Works in the simulator</span> USB drive and update mode</dt><dd>The unit acts as a USB drive for sounds and presets, and enters update mode so firmware can be replaced over USB.</dd></div>
+    <div><dt><span class="state off">Switched off</span> Headphones, S/PDIF and USB sound</dt><dd>All three stay switched off until their pins are measured on a real unit. Send outputs are silent, and over USB a computer receives only dry guitar.</dd></div>
+    <div><dt><span class="state off">Not replaced</span> Panel controller</dt><dd>The chip for the knobs, switches and footswitch rings keeps the maker's firmware. Replacing it is left out at first because a wrong panel image can block update mode.</dd></div>
+    <div><dt><span class="state part">Simulator only</span> Loudness guard and real jacks</dt><dd>A guard turns down, cuts or switches off what is too loud, shown in the simulator only. How loud the jacks are is not known, so outputs stay locked 42 dB below full level in the code.</dd></div>
+    <div><dt><span class="state part">Unfinished</span> Guitar to MIDI and remaining gaps</dt><dd>Guitar to MIDI is experimental and does not reach all of its targets yet. Five of the 189 effects, amplifiers and cabinets that were compared with the PC still differ by more than is allowed, and Sound Studio has not been built for Windows or macOS yet.</dd></div>
   </dl>
 </div></section>
 <section class="band on" id="build"><div class="wrap">

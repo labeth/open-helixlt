@@ -34,24 +34,34 @@
   // TRLC-LINKS: REQ-FAM-004
   const css = (el, name) => getComputedStyle(el).getPropertyValue(name).trim();
   // TRLC-LINKS: REQ-FAM-004
-  const draw = (at) => stages.forEach((s, n) => {
-    const cv = s.querySelector("canvas"), w = cv.clientWidth, h = cv.clientHeight, r = Math.min(devicePixelRatio || 1, 2);
+  const fit = (cv) => { // the canvas at the screen's own resolution, cleared
+    const w = cv.clientWidth, h = cv.clientHeight, r = Math.min(devicePixelRatio, 2), g = cv.getContext("2d");
     if (cv.width !== Math.round(w * r)) { cv.width = Math.round(w * r); cv.height = Math.round(h * r); }
-    const g = cv.getContext("2d"), x = waves[n], bar = 3, step = 5, bars = Math.floor(w / step), k = s.dataset.kind;
     g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, w, h);
-    const live = k === "string" || on[k], colour = k === "string" ? "#eef1f0" : live ? css(s, "--c") : "#5d6766";
+    return { g, w, h };
+  };
+  // TRLC-LINKS: REQ-FAM-004
+  const colour = (s) => { const k = s.dataset.kind; if (k === "string") return "#eef1f0"; return on[k] ? css(s, "--c") : "#5d6766"; };
+  // TRLC-LINKS: REQ-FAM-004
+  const peak = (x, from, to) => x.subarray(Math.floor(from * LEN), Math.floor(to * LEN)).reduce((m, v) => Math.max(m, Math.abs(v)), 0);
+  // TRLC-LINKS: REQ-FAM-004
+  const draw = (at) => stages.forEach((s, n) => {
+    const { g, w, h } = fit(s.querySelector("canvas")), bars = Math.floor(w / 5);
+    g.fillStyle = colour(s);
     for (let b = 0; b < bars; b++) {
-      const a = Math.floor((b / bars) * LEN), z = Math.floor(((b + 1) / bars) * LEN); let m = 0;
-      for (let i = a; i < z; i++) m = Math.max(m, Math.abs(x[i]));
-      const v = Math.max(1, Math.min(1, m * 0.8) * h);
-      g.globalAlpha = (b / bars) <= at ? 1 : 0.32; g.fillStyle = colour; g.fillRect(b * step, (h - v) / 2, bar, v);
+      const v = Math.max(1, Math.min(1, peak(waves[n], b / bars, (b + 1) / bars) * 0.8) * h);
+      g.globalAlpha = b / bars <= at ? 1 : 0.32; g.fillRect(b * 5, (h - v) / 2, 3, v);
     }
   });
-  const still = matchMedia("(prefers-reduced-motion: reduce)"); let seen = true, t0 = performance.now(), last = 0;
+  const still = matchMedia("(prefers-reduced-motion: reduce)"); let start = 0, frame = 0;
   // TRLC-LINKS: REQ-FAM-004
-  const tick = (t) => { if (still.matches || !seen || document.hidden) return; if (t - last > 33) { last = t; draw(((t - t0) / 6000) % 1.15); } requestAnimationFrame(tick); };
+  const tick = (t) => { const at = (t - start) / 6000; draw(at); frame = at < 1 ? requestAnimationFrame(tick) : 0; };
   // TRLC-LINKS: REQ-FAM-004
-  const go = () => { if (still.matches) draw(1); else requestAnimationFrame(tick); };
+  const play = () => { // once from left to right, then it stands still
+    cancelAnimationFrame(frame); frame = 0;
+    if (still.matches) { draw(1); return; }
+    start = performance.now(); frame = requestAnimationFrame(tick);
+  };
   const status = document.querySelector(".path [role='status']");
   stages.forEach((s) => {
     const b = s.querySelector(".sw"), sm = s.querySelector("small"), was = sm ? sm.textContent : "";
@@ -59,11 +69,9 @@
       const k = s.dataset.kind; on[k] = !on[k]; b.setAttribute("aria-pressed", String(on[k]));
       if (sm) sm.textContent = on[k] ? was : "Taken out";
       if (status) status.textContent = `${b.getAttribute("aria-label")} is ${on[k] ? "on" : "taken out"}`;
-      work(); if (still.matches) draw(1);
+      work(); play();
     });
   });
-  new IntersectionObserver((e) => { const was = seen; seen = e[0].isIntersecting; if (seen && !was) go(); }).observe(document.querySelector(".path"));
-  document.addEventListener("visibilitychange", () => { if (!document.hidden && seen) go(); });
-  still.addEventListener("change", go); addEventListener("resize", () => draw(1));
-  work(); draw(1); go();
+  still.addEventListener("change", play); addEventListener("resize", () => { if (!frame) draw(1); });
+  work(); play();
 })();
