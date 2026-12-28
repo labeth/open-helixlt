@@ -101,8 +101,8 @@ exception), MPL-2.0, ISC, zlib, Unicode, CC0; AGPL-3.0 only by decision.
 
 ## What the state of a requirement says
 
-- `approved`: ready to be built. For most an AI agent approved it, and its notes say so with "AI approved". No
-  requirement records that the owner approved it.
+- `approved`: ready to be built. For most an AI agent approved it, and its notes say so with "AI approved". Where
+  the project owner approved it, the notes say that, with the date.
 - `implemented`: built, but no test shows all that it says.
 - `verified`: a test shows it, in the simulator or on a computer. Never: on a real unit.
 

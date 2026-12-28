@@ -84,6 +84,9 @@ requirements:
 - id: REQ-FAM-006
   title: Publication gate
   text: While the repository is unreviewed, the open-helixlt family shall keep the repository private.
+  notes: 'On 2026-12-28 the project owner decided, in conversation, that the five repositories become public; an AI agent wrote it
+    down in docs/publication-blockers.md, with what the owner had answered on origins. The review before that was made by AI
+    agents (docs/contributing.md); a review of the whole trees by a person is not on record.'
   status: approved
   realizes:
   - CAP-FAM-PROVENANCE

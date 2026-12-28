@@ -2,8 +2,8 @@
 
 <!-- ENGMODEL-OWNER-UNIT: FU-FAM-PROVENANCE -->
 
-What has to be settled before this repository is public. An entry closes only by the owner's ruling, which is noted here
-with its date.
+This repository is public since 28 December 2026. Here stands what had to be settled before, and what comes up later. An
+entry closes only by the owner's ruling, which is noted here with its date.
 
 ## Before anything is installed
 
@@ -13,10 +13,14 @@ writes both copies before the new image has started once. If that image does not
 
 ## Open
 
-None. Whether a repository is public is the owner's decision (REQ-FAM-006).
+None. Whether a repository is public is the owner's decision (REQ-FAM-006); it is under "Publication" below.
 
 ## Closed
 
+- **Publication.** The owner's answer (28 December 2026, in conversation; an AI agent wrote it down): `open-helixlt`,
+  `open-helixlt-sim`, `open-helixlt-sdk`, `open-helixlt-sounds` and `open-helixlt-firmware` become public. What was reviewed
+  before that stands in [contributing](contributing.md#provenance): AI agents read the documents and searched the rest for
+  patterns. No person has gone through the whole trees, and nothing here says that the owner did.
 - **Origins.** The specifications hold facts that were learnt from the maker's own firmware and update
   package, and tables that are taken over whole because a computer or the unit must find exactly these values
   ([specs/README.md](../specs/README.md)). The owner's answer (28 December 2026, in conversation; an AI agent wrote it down):

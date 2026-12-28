@@ -121,8 +121,10 @@ name are in `open-helixlt-firmware`. Until there is an answer, the code does wha
 
 ## The records
 
-`approved` on a requirement means ready to be built, not approved by the owner
-([contributing](contributing.md#what-the-state-of-a-requirement-says)).
+`approved` on a requirement means ready to be built. For most it was an AI agent that approved it; its notes say who
+([contributing](contributing.md#what-the-state-of-a-requirement-says)). On 28 December 2026 the project owner approved nineteen
+that were still open: nine of the sounds and ten of the SDK. One of them is not met yet: that every preset sounds the same on
+the simulated unit as on the computer (REQ-SND-143).
 
 ## Which commits belong together
 
@@ -137,8 +139,9 @@ These commits of the main branches fit together (27 December 2026):
 
 What the SDK and the simulator got on their main branches after these commits is not in this state and was not run with it.
 
-In the newer programs for the update, the first load and the rescue, the code health check and some small checks of the source
-still fail, in the firmware, the SDK and the simulator; so do some checks of the records there.
+In the firmware, the SDK and the simulator, most of all in the newer programs for the update, the first load and the rescue, 299
+places miss our own limits for the quality of code. The project owner accepted on 28 December 2026 that they are listed openly as
+debt; `docs/ci.md` of each has the figures. None may be added.
 
 ## Tests
 
@@ -198,7 +201,7 @@ Red at this state, by name:
 - `det_check`: the sound must not depend on how long the DSPs work. With an engine that is slowed down on purpose it is the same, bit for
   bit. The second engine of this check, built with another setting of the compiler, does not fit into its memory and did not run.
 - The host's fuzz target `reports`: it does not know that the list of the allowed sounds is written, too. With that added, it ran 600 s without a find.
-- The memory checker, as said above, and the checks of the source and the records named above.
+- The memory checker, as said above, and the places in the code named above.
 
 Besides:
 

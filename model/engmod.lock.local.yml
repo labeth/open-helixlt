@@ -5,25 +5,25 @@ dependencies:
       version: v0.1.0
       publications:
         - public
-      digest: sha256:350305a224b0e69cbb0f26330d3e1631d0b56c7dc948ed0a29f05f41d4e7dd83
+      digest: sha256:69db23cc666ef0cf0789c2a753651eae10e8b4e55f0a6f8b736b212fca9054c1
     - alias: sdk
       path: github.com/labeth/open-helixlt-sdk/model@v0
       version: v0.1.0
       publications:
         - public
-      digest: sha256:efedbefb741722bf9373e6686c3ea2c58edc005d841c73823c180f4b59b10920
+      digest: sha256:ad53aed3c3104f90aa0b6b1cdf8ae6821b5a776e507a6f0bdbfc5fe63467c2ad
     - alias: sim
       path: github.com/labeth/open-helixlt-sim/model@v0
       version: v0.1.0
       publications:
         - public
-      digest: sha256:b8ba6fd611a1d43a11d408e2376f25ee0d0825c2f3c53e95b30f95ca97549995
+      digest: sha256:d86a399197f7069f67a8a448b4edee3bac2a1234fa45f74ae454ecdad8f552eb
     - alias: snd
       path: github.com/labeth/open-helixlt-sounds/model@v0
       version: v0.1.0
       publications:
         - public
-      digest: sha256:04172a761aa2b7aee5b165a0870e8fef4a284f37142f62b77008c990b117b4bb
+      digest: sha256:e7456255fc252cb9c8fdc3314d9cd3b1099a935f8898405301f6497a0e5f1614
     - alias: tc
       path: github.com/labeth/open-sharc-toolchain/model@v0
       version: v0.1.0
