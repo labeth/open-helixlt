@@ -1,5 +1,7 @@
 # Open firmware for the Helix LT
 
+**[Visit the project page](https://labeth.github.io/open-helixlt/)**: the studio in pictures, the sounds, and how it is built.
+
 > **WARNING: NOT TESTED ON REAL HARDWARE.** The firmware, the sounds and the studio have been tested in a
 > simulator only; the update tool is not proven on real units. Our records name no firmware or sound of this
 > project that was loaded onto a real unit, and nothing here counts as tested on one. For one command to a
