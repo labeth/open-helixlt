@@ -24,7 +24,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
   <a class="brand" href="./"><img src="img/favicon.svg" alt="" width="28" height="28">open-helixlt</a>
-  <nav aria-label="Page"><a href="#studio">Studio</a><a href="#sounds">Sounds</a><a href="#firmware">Firmware</a><a href="#build">Build</a><a href="#safety">Safety</a><a href="https://github.com/labeth/open-helixlt">GitHub</a></nav>
+  <nav aria-label="Page"><a href="#studio">Studio</a><a href="#sounds">Sounds</a><a href="#firmware">Firmware</a><a href="#build">Code</a><a href="#safety">Safety</a><a href="#help">Build</a><a href="https://github.com/labeth/open-helixlt">GitHub</a></nav>
 </div></header>
 <main id="main">
 <section class="open">
@@ -32,15 +32,15 @@
     <h1>Open firmware for the Helix LT</h1>
     <div>
       <p class="lead">Guitar, bass, synths and drums on one floor unit, with 234 open sounds, a studio to make your own, and a simulator of the whole unit to try it all in. Unofficial, and so far run only in a simulator, never on a real unit.</p>
-      <div class="acts"><a class="btn main" href="#studio">See Sound Studio</a><a class="btn" href="https://github.com/labeth/open-helixlt/blob/main/docs/getting-started.md">Build it on Linux</a></div>
+      <div class="acts"><a class="btn main" href="#studio">See Sound Studio</a><a class="btn" href="#help">Build it on Linux</a></div>
     </div>
   </div>
   <div class="path" role="group" aria-label="A signal path you can switch">
     <div class="row">
       <div class="stage" data-kind="string"><canvas aria-hidden="true"></canvas><div class="foot"><div><strong>String</strong><small>Four plucked notes</small></div></div></div>
-      <div class="stage" data-kind="drive" style="--c:var(--drive)"><canvas aria-hidden="true"></canvas><div class="foot"><button class="sw" type="button" aria-pressed="true" aria-label="Fuzz"></button><div><strong>Fuzz</strong><small>Cuts the peaks flat</small></div></div></div>
-      <div class="stage" data-kind="delay" style="--c:var(--delay)"><canvas aria-hidden="true"></canvas><div class="foot"><button class="sw" type="button" aria-pressed="true" aria-label="Echo"></button><div><strong>Echo</strong><small>Plays it again, softer</small></div></div></div>
-      <div class="stage" data-kind="reverb" style="--c:var(--reverb)"><canvas aria-hidden="true"></canvas><div class="foot"><button class="sw" type="button" aria-pressed="true" aria-label="Room"></button><div><strong>Room</strong><small>Fills the gaps</small></div></div></div>
+      <div class="stage" data-kind="drive" style="--c:var(--drive)"><canvas aria-hidden="true"></canvas><button class="foot" type="button" aria-pressed="true" aria-labelledby="lbl-drive" aria-describedby="desc-drive"><span class="sw" aria-hidden="true"></span><span><strong id="lbl-drive">Fuzz</strong><small id="desc-drive">Cuts the peaks flat</small></span></button></div>
+      <div class="stage" data-kind="delay" style="--c:var(--delay)"><canvas aria-hidden="true"></canvas><button class="foot" type="button" aria-pressed="true" aria-labelledby="lbl-delay" aria-describedby="desc-delay"><span class="sw" aria-hidden="true"></span><span><strong id="lbl-delay">Echo</strong><small id="desc-delay">Plays it again, softer</small></span></button></div>
+      <div class="stage" data-kind="reverb" style="--c:var(--reverb)"><canvas aria-hidden="true"></canvas><button class="foot" type="button" aria-pressed="true" aria-labelledby="lbl-reverb" aria-describedby="desc-reverb"><span class="sw" aria-hidden="true"></span><span><strong id="lbl-reverb">Room</strong><small id="desc-reverb">Fills the gaps</small></span></button></div>
     </div>
     <p class="how">Press a switch to take a part out of the path. The waves are computed in this page and make no sound.</p>
     <p class="sr" role="status"></p>
@@ -52,11 +52,11 @@
 </div></section>
 <section class="band" id="studio"><div class="wrap">
   <div class="head"><h2>Make a sound by looking at it</h2><p>Sound Studio shows what a sound is made of. Press a part to read what it does, listen on any wire between two parts, and pick what should change: darker, rougher, an echo, a second voice. The code is there when you want it. For now it runs on Linux and is built from source; there is no download yet.</p></div>
-  <figure class="shot"><a href="img/picture.webp"><picture><source media="(max-width: 700px)" srcset="img/picture-near.webp" width="900" height="266"><img src="img/picture.webp" width="1800" height="1125" alt="Sound Studio with a wah opened as a picture: the guitar goes into a filter that a part measuring how hard the string is hit opens and closes"></picture></a><figcaption><strong>Create.</strong> A wah, opened as a picture. Press any picture here to see all of it.</figcaption></figure>
+  <figure class="shot"><a href="img/picture.webp"><picture><source media="(max-width: 700px)" srcset="img/picture-near.webp" width="900" height="266"><img src="img/picture.webp" width="1800" height="1125" alt="Sound Studio with a wah opened as a picture: the guitar goes into a filter that a part measuring how hard the string is hit opens and closes"></picture><span class="sr"> — open full picture</span></a><figcaption><strong>Create.</strong> A wah, opened as a picture. Press any picture here to see all of it.</figcaption></figure>
   <div class="shots">
-    <figure class="shot"><a href="img/library.webp"><img src="img/library-near.webp" width="1000" height="625" loading="lazy" alt="A list of drives and the knobs of Dual Drive"></a><figcaption><strong>Library.</strong> Every sound has a picture made from its own output.</figcaption></figure>
-    <figure class="shot"><a href="img/preset.webp"><img src="img/preset-near.webp" width="1000" height="624" loading="lazy" alt="A chain of five sounds from Auto Swell to Shimmer"></a><figcaption><strong>Presets.</strong> Chains for guitar, keys and drums, with eight snapshots and a job for every footswitch.</figcaption></figure>
-    <figure class="shot"><a href="img/practice.webp"><img src="img/practice-near.webp" width="1000" height="624" loading="lazy" alt="The chords of Amazing Grace as rows of notes with tempo and strumming"></a><figcaption><strong>Practice.</strong> Pick a song, play along, and see which notes you hit.</figcaption></figure>
+    <figure class="shot"><a href="img/library.webp"><img src="img/library-near.webp" width="1000" height="625" loading="lazy" alt="A list of drives and the knobs of Dual Drive"><span class="sr"> — open full picture</span></a><figcaption><strong>Library.</strong> Every sound has a picture made from its own output.</figcaption></figure>
+    <figure class="shot"><a href="img/preset.webp"><img src="img/preset-near.webp" width="1000" height="624" loading="lazy" alt="A chain of five sounds from Auto Swell to Shimmer"><span class="sr"> — open full picture</span></a><figcaption><strong>Presets.</strong> Chains for guitar, keys and drums, with eight snapshots and a job for every footswitch.</figcaption></figure>
+    <figure class="shot"><a href="img/practice.webp"><img src="img/practice-near.webp" width="1000" height="624" loading="lazy" alt="The chords of Amazing Grace as rows of notes with tempo and strumming"><span class="sr"> — open full picture</span></a><figcaption><strong>Practice.</strong> Pick a song, play along, and see which notes you hit.</figcaption></figure>
   </div>
 </div></section>
 <section class="band on" id="sounds"><div class="wrap stack">
@@ -77,40 +77,40 @@
     <li style="--c:var(--utility);--n:7"><span>Utility</span><i></i><b>7</b></li>
     <li style="--c:var(--midi);--n:1"><span>MIDI</span><i></i><b>1</b></li>
   </ul>
-  <p>Sounds are written in Faust or C, compiled by our own compiler and loaded over USB without installing a new firmware, shown in the simulator.</p>
+  <p>New sounds can be added over USB without replacing the firmware. So far this works only in the simulator.</p>
 </div></section>
 <section class="band" id="firmware"><div class="wrap">
   <div class="head"><h2>What works in the simulator, and what is missing</h2><p>Everything here has been tested in the simulator only. No figure for loudness, timing or load comes from a real unit, and no pin or audio jack has been measured on one.</p></div>
   <dl class="facts">
     <div><dt><span class="state ok">Works in the simulator</span> Audio chains, presets and MIDI</dt><dd>Both audio processors run up to a full chain of sounds with presets, footswitches and MIDI. Sounds load over USB and can be changed while the unit plays.</dd></div>
     <div><dt><span class="state ok">Works in the simulator</span> USB drive and update mode</dt><dd>The unit acts as a USB drive for sounds and presets, and enters update mode so firmware can be replaced over USB.</dd></div>
-    <div><dt><span class="state off">Switched off</span> Headphones, S/PDIF and USB sound</dt><dd>All three stay switched off until their pins are measured on a real unit. Send outputs are silent, and over USB a computer receives only dry guitar.</dd></div>
-    <div><dt><span class="state off">Not replaced</span> Panel controller</dt><dd>The chip for the knobs, switches and footswitch rings keeps the maker's firmware. Replacing it is left out at first because a wrong panel image can block update mode.</dd></div>
+    <div><dt><span class="state off">Switched off</span> Headphones, digital (S/PDIF) and USB sound</dt><dd>All three stay switched off until their hardware pins are measured on a real unit. Send outputs are silent, and over USB a computer receives only dry guitar.</dd></div>
+    <div><dt><span class="state off">Not replaced</span> Panel controller</dt><dd>The chip for the knobs, switches and footswitch rings keeps the maker's firmware. Replacing it is left out at first because wrong firmware for the panel can block update mode.</dd></div>
     <div><dt><span class="state part">Simulator only</span> Loudness guard and real jacks</dt><dd>A guard turns down, cuts or switches off what is too loud, shown in the simulator only. How loud the jacks are is not known, so outputs stay locked 42 dB below full level in the code.</dd></div>
-    <div><dt><span class="state part">Unfinished</span> Guitar to MIDI and remaining gaps</dt><dd>Guitar to MIDI is experimental and does not reach all of its targets yet. Five of the 189 effects, amplifiers and cabinets that were compared with the PC still differ by more than is allowed, and Sound Studio has not been built for Windows or macOS yet.</dd></div>
+    <div><dt><span class="state part">Unfinished</span> Guitar to MIDI and remaining gaps</dt><dd>Guitar to MIDI is experimental and does not reach all of its targets yet. Five of the 189 effects, amps and cabinets do not yet match their PC sound closely enough in the simulator, and Sound Studio has not been built for Windows or macOS yet.</dd></div>
   </dl>
 </div></section>
 <section class="band on" id="build"><div class="wrap">
-  <div class="head"><h2>Built in a simulator of the whole unit</h2><p>No open toolchain or simulator existed for the chips inside the Helix LT, so the project builds them from public manuals and our own specifications. Everything is developed in a simulator of the whole unit, with no vendor files in any repository.</p></div>
+  <div class="head"><h2>Built in a simulator of the whole unit</h2><p>No open tools or simulator existed for the chips inside the Helix LT, so the project builds them from public manuals and our own specifications. Everything is developed in a simulator of the whole unit, with no vendor files in any repository.</p></div>
   <ul class="repos">
-    <li><a href="https://github.com/labeth/open-helixlt-firmware"><strong>open-helixlt-firmware</strong><span>The firmware for the host chip and both audio processors, running presets, controls, MIDI and loadable sounds.</span><em>Runs in the simulator only</em></a></li>
-    <li><a href="https://github.com/labeth/open-helixlt-sounds"><strong>open-helixlt-sounds</strong><span>The library of 234 sound modules, the sound compiler and converter, and Sound Studio.</span><em>234 modules; simulator and PC</em></a></li>
-    <li><a href="https://github.com/labeth/open-helixlt-sim"><strong>open-helixlt-sim</strong><span>Whole-unit simulator modelling the host, both audio processors, panel chip, storage, screen, audio and USB.</span><em>Not compared with a real unit</em></a></li>
+    <li><a href="https://github.com/labeth/open-helixlt-firmware"><strong>open-helixlt-firmware</strong><span>The firmware for the main controller and both audio processors, running presets, controls, MIDI and loadable sounds.</span><em>Runs in the simulator only</em></a></li>
+    <li><a href="https://github.com/labeth/open-helixlt-sounds"><strong>open-helixlt-sounds</strong><span>The library of 234 sound modules, our compiler and converter for sounds written in Faust or C, and Sound Studio.</span><em>234 modules; simulator and PC</em></a></li>
+    <li><a href="https://github.com/labeth/open-helixlt-sim"><strong>open-helixlt-sim</strong><span>Whole-unit simulator modelling the main controller, both audio processors, panel chip, storage, screen, audio and USB.</span><em>Not compared with a real unit</em></a></li>
     <li><a href="https://github.com/labeth/open-helixlt-sdk"><strong>open-helixlt-sdk</strong><span>Chip drivers, board support, firmware templates, the update-package builder and the update tool.</span><em>Tested in the simulator; cannot write to a unit</em></a></li>
-    <li><a href="https://github.com/labeth/open-sharc-toolchain"><strong>open-sharc-toolchain</strong><span>Open assembler, linker, boot-stream builder, C compiler and run-time for the SHARC audio chips.</span><em>Builds the engine and every sound</em></a></li>
-    <li><a href="https://github.com/labeth/open-sharc-sim"><strong>open-sharc-sim</strong><span>Standalone SHARC processor simulator used to test the output of the toolchain.</span><em>Tests the SHARC toolchain</em></a></li>
+    <li><a href="https://github.com/labeth/open-sharc-toolchain"><strong>open-sharc-toolchain</strong><span>Open assembler, linker, boot-stream builder, C compiler and run-time for the unit's SHARC audio chips.</span><em>Builds the engine and every sound</em></a></li>
+    <li><a href="https://github.com/labeth/open-sharc-sim"><strong>open-sharc-sim</strong><span>Standalone simulator for the SHARC audio chips, used to test the output of the toolchain.</span><em>Tests the SHARC toolchain</em></a></li>
     <li><a href="https://github.com/labeth/open-helixlt"><strong>open-helixlt</strong><span>Hardware and protocol specifications, project documentation and safety rules, with no code.</span><em>Hardware facts unverified</em></a></li>
   </ul>
 </div></section>
 <section class="band" id="safety"><div class="wrap stack">
-  <div class="head"><h2>Safety and the staged first load</h2><p>This version of the update tool writes nothing to a real unit. Nothing is loaded without the owner's decision, simulator tests with power cuts at every step, and these stages in order. Our tools never write the resident boot loader, one-time memory or your presets.</p></div>
+  <div class="head"><h2>Safety and the staged first load</h2><p>This version of the update tool writes nothing to a real unit. Nothing is loaded without the owner's decision, simulator tests with power cuts at every step, and these stages in order. Our tools never write the unit's built-in boot loader, permanent one-time memory or your presets.</p></div>
   <ol class="steps">
-    <li><h3>Back up and confirm recovery</h3><p>Back up all presets, settings, internal storage and the boot loader, writing nothing, and confirm a recovery path on that unit that does not depend on any firmware.</p></li>
+    <li><h3>Back up and confirm recovery</h3><p>Back up all presets, settings, internal storage and the boot loader without writing anything, and confirm a way to recover that unit that does not depend on any firmware.</p></li>
     <li><h3>Original and rebuilt package</h3><p>Install the maker's own update package through the maker's updater, then the same package rebuilt byte for byte by our package tool through the same updater.</p></li>
-    <li><h3>One small change</h3><p>Change one part that the unit can start without, then make a small change to the host image, testing each in the simulator first.</p></li>
-    <li><h3>Our own host firmware</h3><p>Load a minimal host image with the audio processors held in reset, storage read-only and update mode on any error, then bring up the audio processors into a dummy load.</p></li>
+    <li><h3>One small change</h3><p>Change one part that the unit can start without, then make a small change to the main firmware, testing each in the simulator first.</p></li>
+    <li><h3>Our own main firmware</h3><p>Load a minimal main firmware with the audio processors held off in reset, storage read-only and update mode on any error, then bring up the audio processors into a dummy load (no speakers or headphones).</p></li>
   </ol>
-  <p>Seven checks must be closed before any of our firmware is loaded onto a unit. Every driven pin needs a recorded source, open hardware-safety faults must be fixed, and the remaining hardware facts must be measured with outputs into a dummy load or low-gain interface. Storage addressing, which host copy the boot loader starts, and a way back without our firmware must also be proven on that unit. <a href="https://github.com/labeth/open-helixlt/blob/main/docs/safety.md">Read the safety guide</a>.</p>
+  <p>Seven checks must be closed before any of our firmware is loaded onto a unit. Every chip pin we drive needs a recorded source, open hardware-safety faults must be fixed, and the remaining hardware facts must be measured with outputs into a dummy load or low-gain audio interface, never headphones or speakers. How storage is addressed, which of the two main firmware copies the boot loader starts, and a way back without our firmware must also be proven on that unit. <a href="https://github.com/labeth/open-helixlt/blob/main/docs/safety.md">Read the safety guide</a>.</p>
 </div></section>
 <section class="band on" id="help"><div class="wrap stack">
   <div class="two">

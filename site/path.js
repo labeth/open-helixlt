@@ -64,11 +64,13 @@
   };
   const status = document.querySelector(".path [role='status']");
   stages.forEach((s) => {
-    const b = s.querySelector(".sw"), sm = s.querySelector("small"), was = sm ? sm.textContent : "";
-    if (b) b.addEventListener("click", () => {
+    const b = s.querySelector("button"), sm = s.querySelector("small"), was = sm ? sm.textContent : "";
+    if (!b) return;
+    const name = s.querySelector("strong").textContent;
+    b.addEventListener("click", () => {
       const k = s.dataset.kind; on[k] = !on[k]; b.setAttribute("aria-pressed", String(on[k]));
       if (sm) sm.textContent = on[k] ? was : "Taken out";
-      if (status) status.textContent = `${b.getAttribute("aria-label")} is ${on[k] ? "on" : "taken out"}`;
+      if (status) status.textContent = `${name} is ${on[k] ? "on" : "taken out"}`;
       work(); play();
     });
   });
