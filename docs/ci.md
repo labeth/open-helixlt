@@ -14,4 +14,5 @@ Two workflows run on every push to `main` and on pull requests, with `permission
 
 The `model` job checks the five composed repositories out beside this one, at their newest main. They are public, so it
 needs no key and no token, and no job uses a secret, because anyone can open a pull request here. For the same
-reason every action of others is named by its commit, with the version beside it, and each tool has a fixed version.
+reason every action of others is named by its commit, with the version beside it, and each tool has a fixed version. The
+system of the runners is named with its version too, `ubuntu-24.04`: the C compiler and the C checkers come with it.
