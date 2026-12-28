@@ -11,6 +11,7 @@ Developer set-up for every repository of the project, on a Linux PC. Nothing her
 |---|---|---|
 | Rust stable (CI pins 1.94.0) | everything | `rustup` |
 | Arm targets | host M4F, host M0, panel | `rustup target add thumbv7em-none-eabihf thumbv6m-none-eabi thumbv7m-none-eabi thumbv7em-none-eabi` |
+| WebAssembly target | the lint of the screens, which the studio also shows | `rustup target add wasm32-unknown-unknown` |
 | `rustfmt`, `clippy` | the checks CI runs | `rustup component add rustfmt clippy` |
 | `cargo-deny` | licence checks | `cargo install cargo-deny` |
 | `cmake`, `make`, a C++ compiler | building Faust, which the sounds need (§2) | your distribution |
