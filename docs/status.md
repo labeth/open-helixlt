@@ -48,6 +48,9 @@ What matters most on real hardware stands in [safety](safety.md#before-anything-
   move, the longest block, the longest wait and the margin add up to 291,128 cycles; a block has 300,000. In 24 runs of these
   scenes in the simulator no block was late. A sound waited up to 16 blocks for its work between the blocks, which is the
   limit, and a DSP sent no report for up to 35 ms (limit 40). Measured on 27 December 2026 on the engine of the commits below.
+- When a new preset is loaded, the simulated unit can miss two blocks of sound (about 1.3 ms) at the moment of changing over.
+  It falls where the sound is faded out, so probably nothing is heard; not measured. Seen with 4 of the 36 presets
+  of the library: Two Guitars, Modern Low Tuning, Octave Fuzz and Slide Lead.
 - The reverb with a response of your own (`irverb`) is 244 cycles under its limit of 66,000. Every change of the compiler, the
   engine or this sound has to be measured with it first.
 - A DSP plays at most five impulse responses, and each counts with 13,300 cycles. The filter unit and the processor share
@@ -182,12 +185,13 @@ Red at this state, by name:
 
 - `test_on_dsp`: the five effects named in the table on top.
 - `filterpluck`: a click of 7.0 dB where 6 is allowed.
+- The 36 presets of the library, played on both simulated DSPs: 28 sound as on the computer. Four miss two blocks when they are
+  loaded, and in six a snapshot is louder, softer or of another tone than allowed; a large part of that is what sounded before it.
 - `test_joined_checks_that_the_string_was_not_stopped`: the short wrong note of guitar to MIDI.
 - `module_check` and `guard_check` of the firmware and four of five parts of `times_check`: they do not reckon with the one bit of
   the converters. At the right level they pass.
 - The fifth part of `times_check`: once in 437 blocks a piece of idle work waited for the next block, though by the test's reckoning
   it would have fitted, by 174 of 300,000 cycles.
-- `link_check`, one scene: it expects three words of a report that now has four. The report itself is right.
 - `switch_check`: a change of sounds is silent for at most 14.1 ms (20 allowed), and no block was late. But in the two largest
   scenes only 2 and 3 of 24 blocks were to spare when the new sounds were ready; our own margin is 6. Whether a preset exists
   that is heavier than these scenes is not known.
