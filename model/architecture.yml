@@ -4,10 +4,11 @@ architecture:
   - id: FG-FAM
     name: Family governance
     description: The project's front door, its specifications, its system model and the rules every repository keeps.
-    prose: 'The project is a system of systems: the simulator, the SHARC toolchain, the SDK, the sound layer and the
-      firmware are separate repositories, each with its own model. This group holds what belongs to no single code
-      repository: the specifications in our own words, the cross-cutting documentation (provenance, licences, safety,
-      set-up, status) and this model, which composes the five repositories'' models as subsystems.'
+    prose: 'The project is a system of systems: the simulator, the SHARC toolchain, the SDK, the sound library, Sound
+      Studio and the firmware are separate repositories; five of them carry engineering models. This group holds what
+      belongs to no single code repository: the specifications in our own words, the cross-cutting documentation
+      (provenance, licences, safety, set-up, status) and this model, which composes those five repositories'' models as
+      subsystems.'
   functionalUnits:
   - id: FU-FAM-GOVERNANCE
     name: Family model and front door
@@ -34,8 +35,8 @@ architecture:
   - id: FU-FAM-REPOSITORIES
     name: Repository family
     group: FG-FAM
-    prose: 'docs/architecture.md and docs/getting-started.md: the five repositories, their roles, licences and
-      dependencies, and how a developer builds each and runs the simulator.'
+    prose: 'docs/architecture.md and docs/getting-started.md: the code repositories of the family, their roles, licences
+      and dependencies, and how a developer builds each and runs the simulator.'
   actors:
   - id: ACT-FAM-OWNER
     name: Project owner
@@ -96,7 +97,7 @@ architecture:
   composition:
     subsystems:
     - id: SUB-FAM-SIM
-      name: open-helixlt-sim
+      name: open-helix-sim
       dependency: sim
       publication: public
     - id: SUB-FAM-TC
@@ -108,7 +109,7 @@ architecture:
       dependency: sdk
       publication: public
     - id: SUB-FAM-SOUNDS
-      name: open-helixlt-sounds
+      name: open-sharc-sounds
       dependency: snd
       publication: public
     - id: SUB-FAM-FIRMWARE

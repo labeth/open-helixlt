@@ -9,7 +9,7 @@
 set -euo pipefail
 repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 dir="$(cd "${1:-$repo/..}" && pwd)"
-repos=(open-sharc-toolchain open-helixlt-sim open-helixlt-sdk open-helixlt-sounds open-helixlt-firmware)
+repos=(open-sharc-toolchain open-helix-sim open-helixlt-sdk open-sharc-sounds open-helixlt-firmware)
 for r in "${repos[@]}"; do
   if [[ ! -f "$dir/$r/model/engmod.yml" ]]; then
     echo "workspace: $dir/$r/model/engmod.yml is missing; check $r out beside open-helixlt" >&2

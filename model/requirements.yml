@@ -17,8 +17,8 @@ requirements:
   - FU-FAM-REPOSITORIES
   verificationMethods:
   - inspection
-  verificationCriteria: The family model declares a dependency and a subsystem for each of the five repositories and
-    validates at the product tier with zero errors.
+  verificationCriteria: The family model declares a dependency and a subsystem for each of the five repositories that
+    carry engineering models and validates at the product tier with zero errors.
 - id: REQ-FAM-002
   title: No vendor material
   text: The open-helixlt family shall keep vendor material out of every repository, publishing each

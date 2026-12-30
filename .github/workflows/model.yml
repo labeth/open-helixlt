@@ -1,4 +1,4 @@
-# The family model (model/) composes the models of the five code repositories, which are checked out beside
+# The family model (model/) composes the models of the five repositories that carry one, which are checked out beside
 # this one. No job uses a secret (docs/ci.md). engdoc exits non-zero on any model error; warnings pass.
 name: model
 on:
@@ -29,8 +29,8 @@ jobs:
           fetch-depth: 0   # enghealth check compares with the base revision
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5
         with:
-          repository: labeth/open-helixlt-sim
-          path: open-helixlt-sim
+          repository: labeth/open-helix-sim
+          path: open-helix-sim
           persist-credentials: false
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5
         with:
@@ -44,8 +44,8 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5
         with:
-          repository: labeth/open-helixlt-sounds
-          path: open-helixlt-sounds
+          repository: labeth/open-sharc-sounds
+          path: open-sharc-sounds
           persist-credentials: false
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5
         with:

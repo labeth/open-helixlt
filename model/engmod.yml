@@ -20,7 +20,7 @@ documents:
   decisions: [decisions.yml]
 dependencies:
 - alias: sim
-  path: github.com/labeth/open-helixlt-sim/model@v0
+  path: github.com/labeth/open-helix-sim/model@v0
   version: v0.1.0
   publications:
   - public
@@ -35,7 +35,7 @@ dependencies:
   publications:
   - public
 - alias: snd
-  path: github.com/labeth/open-helixlt-sounds/model@v0
+  path: github.com/labeth/open-sharc-sounds/model@v0
   version: v0.1.0
   publications:
   - public

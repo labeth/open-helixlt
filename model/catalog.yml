@@ -3,13 +3,14 @@ catalog:
   systems:
   - id: SYS-FAMILY
     name: open-helixlt family
-    definition: The open Helix LT project as a whole; the simulator, the SHARC toolchain, the SDK, the sound layer
-      and the firmware, with the specifications and rules that hold them together.
+    definition: The open Helix LT project as a whole; the simulator, the SHARC toolchain, the SDK, the sound library,
+      Sound Studio and the firmware, with the specifications and rules that hold them together.
     aliases:
     - the family
   - id: SYS-SIM
     name: simulator
-    definition: open-helixlt-sim, the whole-unit simulator; modelled by its own model (subsystem SUB-FAM-SIM).
+    definition: open-helix-sim, the whole-unit simulator for Helix LT and HX Stomp; modelled by its own model
+      (subsystem SUB-FAM-SIM).
   - id: SYS-TC
     name: SHARC toolchain
     definition: open-sharc-toolchain; modelled by its own model (subsystem SUB-FAM-TC).
@@ -17,8 +18,8 @@ catalog:
     name: SDK
     definition: open-helixlt-sdk; modelled by its own model (subsystem SUB-FAM-SDK).
   - id: SYS-SOUNDS
-    name: sound layer
-    definition: open-helixlt-sounds; modelled by its own model (subsystem SUB-FAM-SOUNDS).
+    name: sound library
+    definition: open-sharc-sounds; modelled by its own model (subsystem SUB-FAM-SOUNDS).
   - id: SYS-FIRMWARE
     name: firmware
     definition: open-helixlt-firmware; modelled by its own model (subsystem SUB-FAM-FIRMWARE).
@@ -46,7 +47,7 @@ catalog:
     definition: The safety document and the rules for anything that can reach a unit.
   - id: FU-FAM-REPOSITORIES
     name: repository family
-    definition: The architecture and getting-started documents describing the five repositories.
+    definition: The architecture and getting-started documents describing the repositories of the project.
   actors:
   - id: ACT-FAM-OWNER
     name: project owner

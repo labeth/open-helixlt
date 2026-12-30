@@ -126,7 +126,8 @@ decisions:
     page that also runs as a native program; it replaces the editor and has no server. Everything is developed and
     tested in the simulator.'
   consequences:
-  - 'open-helixlt-sounds docs/sound-modules.md is the contract between the two repositories.'
+  - 'Historical note: on 30 December 2026 the owner split open-helixlt-sounds into open-sharc-sounds (library, module format, soundc, soundconv) and open-sound-studio (Sound Studio), making open-helixlt-sounds private.'
+  - 'open-sharc-sounds docs/sound-modules.md is the contract between the sound library and the firmware.'
   - 'Presets, formats and interfaces from before this date are deleted, not converted.'
   - 'Users run code of other people on the unit''s DSPs; the risks are recorded as proposed in the models of both
     repositories and wait for the owner.'
