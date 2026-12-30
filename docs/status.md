@@ -16,12 +16,12 @@ is in [safety](safety.md#before-anything-of-ours-is-loaded).
 | Part | What works in the simulator | What is missing |
 |---|---|---|
 | Specifications (`specs`) | Checked against the files of an update package of version 3.80.0, and implemented from their text alone | Every fact about the hardware is unverified, except what [spec 08](../specs/08-usb.md) marks as recorded, and for many the origin is not recorded (`specs/README.md`). The first question for safety: which copy of the host's firmware the loader starts |
-| `open-helixlt-sim` | The whole board: both Cortex-M cores, both DSPs, the panel controller, storage, display, sound, USB | A comparison with a real unit |
+| `open-helix-sim` | Both Helix LT (two DSPs) and HX Stomp (one DSP): Cortex-M cores, DSPs, panel controller, storage, display, sound, USB | A comparison with either real unit |
 | `open-sharc-toolchain` | Assembler, linker, C compiler and run-time; builds the engine and every sound | See its own release notes |
 | `open-helixlt-sdk` | Register access, drivers, templates, building and checking of update packages, the update tool with power cuts at every step | A proof on real units. What was seen on one unit stands in [spec 08 §7](../specs/08-usb.md#7-update-service) |
 | `open-helixlt-firmware` | Both DSPs with up to a full chain of sounds; sounds loaded over USB and changed while it plays; presets, footswitches, MIDI, USB drive, update mode | The panel controller keeps the maker's firmware. Headphones, S/PDIF and USB sound stay off until their pins are measured. The guard that turns down, cuts or switches off what is too loud is shown in the simulator only: how loud a unit is at its jacks is not known |
-| `open-helixlt-sounds`, library | 234 sounds. Each is built as a module, and its load and size are measured on the simulated DSP. How it sounds is tested on the PC | Every sound is also played on the simulated DSP and compared with the PC. Of the 189 effects, amplifiers and cabinets, 184 are the same within the limits that were set before. Five are not: Lofi Reverb (52 dB below its sound, allowed 60), Buzz Distortion and Lamp Phaser (77 and 76 dB below, allowed 80), Stage Phaser and Chord Shifter (within the limit, but the difference grows). Built on the PC with other rounding, each of them also differs from itself. That is enough to explain the difference; a fault of the compiler is not excluded. The difference of Chord Shifter goes on growing: the phase of its tones drifts, while their level stays the same over 5 minutes on the PC. Guitar to MIDI is experimental: it does not reach all of its targets. As it is delivered, a string that is stopped 12 ms after a hammer-on gives a short wrong note in 3 of 36 cases, a small count; stopped 30 or 100 ms after it, or after a pluck, it gave none in 36 cases each. The Filter Pluck clicks a little when a soft note takes the voice of a loud one: 7.0 dB in one of 16 moments, where 6 dB is allowed. Funk Strings clicks softly when one of its highest keys is let go: 54 dB below its stroke at key 93, 43 at 96, 35 at 100 and 33 at 108, measured on the PC as the largest jump in the slope of the signal |
-| `open-helixlt-sounds`, Sound Studio | Browse, change and make sounds in Faust or C, manage the unit's library, presets and update, with a simulated unit | No real unit is known to have been connected to it. The programs for Windows and macOS have not been built yet |
+| `open-sharc-sounds` | 234 sounds. Each is built as a module, and its load and size are measured on the simulated DSP. How it sounds is tested on the PC | Every sound is also played on the simulated DSP and compared with the PC. Of the 189 effects, amplifiers and cabinets, 184 are the same within the limits that were set before. Five are not: Lofi Reverb (52 dB below its sound, allowed 60), Buzz Distortion and Lamp Phaser (77 and 76 dB below, allowed 80), Stage Phaser and Chord Shifter (within the limit, but the difference grows). Built on the PC with other rounding, each of them also differs from itself. That is enough to explain the difference; a fault of the compiler is not excluded. The difference of Chord Shifter goes on growing: the phase of its tones drifts, while their level stays the same over 5 minutes on the PC. Guitar to MIDI is experimental: it does not reach all of its targets. As it is delivered, a string that is stopped 12 ms after a hammer-on gives a short wrong note in 3 of 36 cases, a small count; stopped 30 or 100 ms after it, or after a pluck, it gave none in 36 cases each. The Filter Pluck clicks a little when a soft note takes the voice of a loud one: 7.0 dB in one of 16 moments, where 6 dB is allowed. Funk Strings clicks softly when one of its highest keys is let go: 54 dB below its stroke at key 93, 43 at 96, 35 at 100 and 33 at 108, measured on the PC as the largest jump in the slope of the signal |
+| `open-sound-studio` | Browse, change and make sounds in Faust or C, manage the unit's library, presets and update with a simulated unit, and build a temporary HX Stomp RAM run | No real unit is known to have been connected to it (nor any real HX Stomp). The programs for Windows and macOS have not been built yet |
 
 ## Known limits of the firmware
 
@@ -128,14 +128,16 @@ the simulated unit as on the computer (REQ-SND-143).
 
 ## Which commits belong together
 
-These commits of the main branches fit together (27 December 2026):
+These commits of the main branches fit together (historical baseline from 27 December 2026, before `open-helixlt-sim`
+was renamed `open-helix-sim` and before `open-helixlt-sounds` became private and was replaced by `open-sharc-sounds` and
+`open-sound-studio`):
 
 | Repository | Commit |
 |---|---|
 | `open-helixlt-sdk` | the first public commit |
-| `open-helixlt-sim` | the first public commit |
+| `open-helixlt-sim` (now `open-helix-sim`) | the first public commit |
 | `open-helixlt-firmware` | the first public commit |
-| `open-helixlt-sounds` | the first public commit |
+| `open-helixlt-sounds` (now private; replaced by `open-sharc-sounds` and `open-sound-studio`) | the first public commit |
 
 What the SDK and the simulator got on their main branches after these commits is not in this state and was not run with it.
 

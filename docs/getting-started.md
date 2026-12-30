@@ -36,8 +36,8 @@ one directory:
 
 ```sh
 mkdir -p ~/ws && cd ~/ws
-for r in open-helixlt open-helixlt-sim open-sharc-toolchain open-sharc-sim open-helixlt-sdk \
-         open-helixlt-sounds open-helixlt-firmware; do
+for r in open-helixlt open-helix-sim open-sharc-toolchain open-sharc-sim open-helixlt-sdk \
+         open-sharc-sounds open-sound-studio open-helixlt-firmware; do
   git clone https://github.com/labeth/$r.git
 done
 # the states of the others with which the firmware was tested; leave this out to work on the newest ones
@@ -45,7 +45,7 @@ while read -r pin repo; do
   git -C "$repo" checkout -q "$(cat "open-helixlt-firmware/$pin")"
 done <<'E'
 host/SDK_PIN open-helixlt-sdk
-dsp/SIM_PIN open-helixlt-sim
+dsp/SIM_PIN open-helix-sim
 dsp/TOOLCHAIN_PIN open-sharc-toolchain
 dsp/SHARC_SIM_PIN open-sharc-sim
 E
@@ -58,7 +58,7 @@ and checks; the repository does not distribute it:
 open-helixlt-sdk/scripts/registers.sh
 ```
 
-The sounds are written in Faust and C, and the tests of `open-helixlt-sounds` need the Faust compiler with this project's back end.
+The sounds are written in Faust and C, and the tests of `open-sharc-sounds` need the Faust compiler with this project's back end.
 This script fetches its source and builds it into the toolchain's `target/`, where the tests find it:
 
 ```sh
@@ -79,9 +79,10 @@ cargo test --workspace
 | repository | build | notes |
 |---|---|---|
 | `open-sharc-toolchain` | `cargo build --release` | `sharc-as`, `sharc-ld`, `sharc-ldr`, `sharc-cc` and the binary utilities |
-| `open-helixlt-sim` | `cargo build --release` | the `helixlt-sim` command line (§4) |
+| `open-helix-sim` | `cargo build --release` | the `helixlt-sim` command line (§4), simulating both Helix LT and HX Stomp |
 | `open-helixlt-sdk` | `cargo xtask build` | builds the host, panel and DSP templates; `cargo xtask run` runs them in the simulator |
-| `open-helixlt-sounds` | `cargo build --release` | `soundconv`; `sound-bench` runs blocks in the simulated DSP. Sound Studio: see `studio/` in that repository |
+| `open-sharc-sounds` | `cargo build --release` | `soundc`, `soundconv`; `sound-bench` runs blocks in the simulated DSP |
+| `open-sound-studio` | `./start.sh` | builds the WebAssembly helpers and serves Sound Studio on loopback (`./start.sh native` for the desktop app) |
 | `open-helixlt-firmware` | `cd host && cargo run -p ohfw-xtask -- build` | `package` builds a simulator package, `run` runs it, `simtest` runs the scripted scenarios |
 
 Keep builds of different repositories apart with `CARGO_TARGET_DIR` if you work in worktrees
@@ -89,7 +90,7 @@ Keep builds of different repositories apart with `CARGO_TARGET_DIR` if you work 
 
 ## 4. Run the simulator
 
-`helixlt-sim` (`cargo run --release -p helixlt-sim -- …` in `open-helixlt-sim`):
+`helixlt-sim` (`cargo run --release -p helixlt-sim -- …` in `open-helix-sim`):
 
 ```sh
 helixlt-sim info PACKAGE.hxf                  # list the records of an update package
@@ -118,7 +119,7 @@ Inputs and outputs:
 - `-v` prints every hardware access the simulator does not model. A run with none is part of
   validating a firmware ([safety](safety.md)).
 
-The full guide is `open-helixlt-sim/docs/user-guide.md`.
+The full guide is `open-helix-sim/docs/user-guide.md` (and `open-helix-sim/docs/stomp-sim.md` for HX Stomp).
 
 ## 5. The engineering models (optional)
 

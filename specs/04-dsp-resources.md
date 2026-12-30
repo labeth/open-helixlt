@@ -6,7 +6,7 @@ as far as a package tool or a firmware needs them. The boot stream (record 2) is
 
 These records are the manufacturer's own DSP code and sound data. Their internal formats are not
 specified here. An open firmware does not use them: it boots its own DSP code (spec 03) and loads
-its own sounds (`open-helixlt-sounds`). Every fact is **UNVERIFIED** unless it is a property of the
+its own sounds (`open-sharc-sounds`). Every fact is **UNVERIFIED** unless it is a property of the
 package files.
 
 ---

@@ -23,25 +23,29 @@ eMMC. Everything else is loaded from the eMMC partitions that an update package 
 ```text
  specs (open-helixlt) ─────────────┬───────────────┬────────────────┬──────────────┐
                                    ▼               ▼                ▼              ▼
-                         open-helixlt-sim ◀── open-sharc-toolchain  open-helixlt-sdk   │
+                         open-helix-sim  ◀── open-sharc-toolchain  open-helixlt-sdk   │
                           (chips + board)     (sharc-isa shared)    (PACs, HALs, BSP,  │
                                 ▲  ▲                 │              hxpkg, hxupdate)   │
                                 │  └─────────────────┼───────────────────┤             │
                                 │                    ▼                   ▼             ▼
-                                │            open-helixlt-sounds ──▶ open-helixlt-firmware
-                                │            (library, soundc,        (host: Rust on the SDK;
-                                │             Sound Studio)            DSP: C/asm on the toolchain)
+                                │            open-sharc-sounds ──▶ open-helixlt-firmware
+                                │            (library, soundc,      (host: Rust on the SDK;
+                                │             soundconv)             DSP: C/asm on the toolchain)
+                                │                    │
+                                │                    ▼
+                                │            open-sound-studio (web page & native app)
                                 └────────── everything is tested in the simulator ─────────┘
 ```
 
 | repository | uses | used by |
 |---|---|---|
 | `open-helixlt` | — | all: the specifications and the shared rules |
-| `open-sharc-toolchain` | the simulator's SHARC core to test its output | simulator (`sharc-isa`: one instruction-set table for both), SDK, sounds, firmware |
-| `open-helixlt-sim` | the toolchain's `sharc-isa` | SDK (templates and `hxupdate` run against it), sounds (`sound-bench`), firmware |
-| `open-helixlt-sdk` | simulator, toolchain | sounds (USB drive mode on the host), firmware |
-| `open-helixlt-sounds` | toolchain, simulator, SDK | firmware |
-| `open-helixlt-firmware` | all of the above | the owner, through `hxpkg` and `hxupdate` |
+| `open-sharc-toolchain` | the simulator's SHARC core to test its output | simulator (`sharc-isa`: one instruction-set table for both), SDK, sounds, studio, firmware |
+| `open-helix-sim` | the toolchain's `sharc-isa` | SDK (templates and `hxupdate` run against it), sounds (`sound-bench`), studio (`ohep-bridge`), firmware |
+| `open-helixlt-sdk` | simulator, toolchain | sounds (USB drive mode on the host), studio (native app), firmware |
+| `open-sharc-sounds` | toolchain, simulator, SDK | studio, firmware |
+| `open-sound-studio` | sounds, toolchain, simulator, firmware, SDK (native app) | the owner (browser or desktop) |
+| `open-helixlt-firmware` | all of the above (except studio) | the owner, through `hxpkg` and `hxupdate` |
 
 During development each repository finds its siblings as checkouts next to it (Cargo path
 dependencies `../open-…`); CI checks the siblings out in the same layout.
@@ -54,9 +58,9 @@ the board needs (pins, clocks, initialisation, timing) and what a firmware or a 
 formats). The records of an update package that hold the manufacturer's own DSP code, models and
 artwork are treated as opaque. Every hardware fact is UNVERIFIED until it is measured on a unit.
 
-## Simulator (`open-helixlt-sim`)
+## Simulator (`open-helix-sim`)
 
-A deterministic, cycle-approximate model of the whole unit, one crate per chip: `armv7m`
+A deterministic, cycle-approximate model of the Helix LT and HX Stomp units, one crate per chip: `armv7m`
 (Cortex-M4F and M0 interpreters), `sharc` (SHARC core), `adsp2146x` (SHARC peripherals),
 `lpc43xx` and `lpc40xx` (the two NXP chips' peripherals), `devices` (eMMC, SDRAM, LCD,
 converters, touch, encoders, pedals), `board` (the wiring of the specs and the co-simulation
@@ -97,22 +101,22 @@ loop), `usbip` (the device on a PC through USB/IP) and the `helixlt-sim` command
   a real unit and writes nothing to it.
 - `xtask`: one command builds every image, packages them and runs the package in the simulator.
 
-## Sounds (`open-helixlt-sounds`)
+## Sounds (`open-sharc-sounds`) and Sound Studio (`open-sound-studio`)
 
-`sound-ref` holds reference implementations of every block (neural amp models of the WaveNet and
-LSTM kinds, partitioned convolution for cabinet impulse responses, filters, reverbs, oscillators,
-drum voices); `sound-dsp` the same blocks for the SHARC, bit-compared with the reference in the
-simulator; `sound-bench` measures their cycles and memory there. `soundpack` and `soundconv` turn
-the user's own content (model files, impulse-response WAVs) into compact DSP formats that carry the
-content's licence. The redesign below builds on these parts and is in progress.
+`open-sharc-sounds` holds the sound library, module format, compiler and converter: `sound-ref` holds reference
+implementations of every block (neural amp models of the WaveNet and LSTM kinds, partitioned convolution for cabinet
+impulse responses, filters, reverbs, oscillators, drum voices); `sound-dsp` the same blocks for the SHARC,
+bit-compared with the reference in the simulator; `sound-bench` measures their cycles and memory there. `soundpack`
+and `soundconv` turn the user's own content (model files, impulse-response WAVs) into compact DSP formats that carry
+the content's licence.
 
-A sound is a module: one file with the DSP code, the parameters, the description of its screen, its
-presets and its source. `soundc` compiles it from Faust or C, measures it in the simulator and
-refuses one over its limits. `library/` holds the project's own sounds. Sound Studio is a web page
-that also runs as a native program: it edits, previews and builds sounds, shares them as files, adds
-and removes them on the unit over USB, and updates the unit. There is no server. No third-party
-recordings, impulse responses or models are bundled. The contract with the firmware is
-`docs/sound-modules.md` in that repository.
+A sound is a module: one file with the DSP code, the parameters, the description of its screen, its presets and its
+source. `soundc` compiles it from Faust or C, measures it in the simulator and refuses one over its limits. `library/`
+holds the project's own sounds. The contract with the firmware is `docs/sound-modules.md` in `open-sharc-sounds`.
+
+`open-sound-studio` holds Sound Studio, a web page that also runs as a native program: it edits, previews and builds
+sounds, shares them as files, adds and removes them on the unit over USB, updates the unit, and can build a temporary
+RAM run for an HX Stomp. There is no server. No third-party recordings, impulse responses or models are bundled.
 
 ## Firmware (`open-helixlt-firmware`)
 
@@ -133,10 +137,11 @@ the editor protocol are the project's own designs, documented in that repository
 
 ## Engineering models
 
-Every repository has an engineering model (requirements in EARS form, architecture, decisions,
-verification and risks) for [engineering-model-go](https://github.com/labeth/engineering-model-go),
-held to the product life-cycle tier and validated in CI; code traces to it through
-`ENGMODEL-OWNER-UNIT` and `TRLC-LINKS` comments. The family model in this repository
-([`model/`](../model)) composes the five repositories' models as subsystems and links the family
-requirements (provenance, safety, simulator first, the repository family) to the capabilities
-they publish.
+Five of the code repositories (`open-helix-sim`, `open-sharc-toolchain`, `open-helixlt-sdk`,
+`open-sharc-sounds`, `open-helixlt-firmware`) carry an engineering model (requirements in EARS form,
+architecture, decisions, verification and risks) for
+[engineering-model-go](https://github.com/labeth/engineering-model-go), held to the product
+life-cycle tier and validated in CI; code traces to it through `ENGMODEL-OWNER-UNIT` and
+`TRLC-LINKS` comments. The family model in this repository ([`model/`](../model)) composes those
+five repositories' models as subsystems and links the family requirements (provenance, safety,
+simulator first, the repository family) to the capabilities they publish.

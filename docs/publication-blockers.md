@@ -18,9 +18,12 @@ None. Whether a repository is public is the owner's decision (REQ-FAM-006); it i
 ## Closed
 
 - **Publication.** The owner's answer (28 December 2026, in conversation; an AI agent wrote it down): `open-helixlt`,
-  `open-helixlt-sim`, `open-helixlt-sdk`, `open-helixlt-sounds` and `open-helixlt-firmware` become public. What was reviewed
-  before that stands in [contributing](contributing.md#provenance): AI agents read the documents and searched the rest for
-  patterns. No person has gone through the whole trees, and nothing here says that the owner did.
+  `open-helixlt-sim` (renamed `open-helix-sim` on 30 December 2026), `open-helixlt-sdk`, `open-helixlt-sounds` and
+  `open-helixlt-firmware` become public. On 30 December 2026 the owner decided that `open-helix-sim` supports both
+  Helix LT and HX Stomp, and that `open-sharc-sounds` and `open-sound-studio` become public and take the place of
+  `open-helixlt-sounds`, which becomes private. What was reviewed before that stands in
+  [contributing](contributing.md#provenance): AI agents read the documents and searched the rest for patterns. No person
+  has gone through the whole trees, and nothing here says that the owner did.
 - **Origins.** The specifications hold facts that were learnt from the maker's own firmware and update
   package, and tables that are taken over whole because a computer or the unit must find exactly these values
   ([specs/README.md](../specs/README.md)). The owner's answer (28 December 2026, in conversation; an AI agent wrote it down):

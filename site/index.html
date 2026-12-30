@@ -94,8 +94,9 @@
   <div class="head"><h2>Built in a simulator of the whole unit</h2><p>No open tools or simulator existed for the chips inside the Helix LT, so the project builds them from public manuals and our own specifications. Everything is developed in a simulator of the whole unit, with no vendor files in any repository.</p></div>
   <ul class="repos">
     <li><a href="https://github.com/labeth/open-helixlt-firmware"><strong>open-helixlt-firmware</strong><span>The firmware for the main controller and both audio processors, running presets, controls, MIDI and loadable sounds.</span><em>Runs in the simulator only</em></a></li>
-    <li><a href="https://github.com/labeth/open-helixlt-sounds"><strong>open-helixlt-sounds</strong><span>The library of 234 sound modules, our compiler and converter for sounds written in Faust or C, and Sound Studio.</span><em>234 modules; simulator and PC</em></a></li>
-    <li><a href="https://github.com/labeth/open-helixlt-sim"><strong>open-helixlt-sim</strong><span>Whole-unit simulator modelling the main controller, both audio processors, panel chip, storage, screen, audio and USB.</span><em>Not compared with a real unit</em></a></li>
+    <li><a href="https://github.com/labeth/open-sharc-sounds"><strong>open-sharc-sounds</strong><span>The library of 234 sound modules and our compiler and converter for sounds written in Faust or C.</span><em>234 modules; simulator and PC</em></a></li>
+    <li><a href="https://github.com/labeth/open-sound-studio"><strong>open-sound-studio</strong><span>Sound Studio: web page and native app to browse, make, preview and load sounds, and try sounds on HX Stomp from RAM.</span><em>Simulator and PC only</em></a></li>
+    <li><a href="https://github.com/labeth/open-helix-sim"><strong>open-helix-sim</strong><span>Whole-unit simulator for Helix LT and HX Stomp modelling the main controller, audio processors, panel chip, storage, screen, audio and USB.</span><em>Not compared with a real unit</em></a></li>
     <li><a href="https://github.com/labeth/open-helixlt-sdk"><strong>open-helixlt-sdk</strong><span>Chip drivers, board support, firmware templates, the update-package builder and the update tool.</span><em>Tested in the simulator; cannot write to a unit</em></a></li>
     <li><a href="https://github.com/labeth/open-sharc-toolchain"><strong>open-sharc-toolchain</strong><span>Open assembler, linker, boot-stream builder, C compiler and run-time for the unit's SHARC audio chips.</span><em>Builds the engine and every sound</em></a></li>
     <li><a href="https://github.com/labeth/open-sharc-sim"><strong>open-sharc-sim</strong><span>Standalone simulator for the SHARC audio chips, used to test the output of the toolchain.</span><em>Tests the SHARC toolchain</em></a></li>
@@ -120,8 +121,8 @@
     </div>
     <div><pre class="code" tabindex="0" role="region" aria-label="Build commands"><code># keep both folders side by side
 git clone https://github.com/labeth/open-sharc-toolchain.git
-git clone https://github.com/labeth/open-helixlt-sim.git
-cd open-helixlt-sim
+git clone https://github.com/labeth/open-helix-sim.git
+cd open-helix-sim
 cargo build --release</code></pre></div>
   </div>
   <dl class="facts">

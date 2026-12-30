@@ -44,10 +44,11 @@ the Arm chips, a sound layer, and the firmware.
 | Repository | What it is | Licence |
 |---|---|---|
 | [open-helixlt](https://github.com/labeth/open-helixlt) (this one) | Specifications, documentation, the family engineering model | GPL-3.0-or-later |
-| [open-helixlt-sim](https://github.com/labeth/open-helixlt-sim) | Whole-unit simulator: Cortex-M4F/M0, two SHARCs, panel MCU, eMMC, LCD, converters, controls, USB/IP; GDB stubs, audio in and out | GPL-3.0-or-later |
+| [open-helix-sim](https://github.com/labeth/open-helix-sim) | Whole-unit simulator for Helix LT and HX Stomp: Cortex-M4F/M0, SHARC DSPs, panel MCU, eMMC, LCD, converters, controls, USB/IP; GDB stubs, audio in and out | GPL-3.0-or-later |
 | [open-sharc-toolchain](https://github.com/labeth/open-sharc-toolchain) | SHARC assembler, linker, boot-stream builder, C compiler and run-time, in Rust from the public manuals | GPL-3.0-or-later (run-time MIT) |
 | [open-helixlt-sdk](https://github.com/labeth/open-helixlt-sdk) | Register access (PACs), drivers (HALs), board support (BSP), firmware templates, the update-package builder `hxpkg` and the update and recovery client `hxupdate` | GPL-3.0-or-later |
-| [open-helixlt-sounds](https://github.com/labeth/open-helixlt-sounds) | The sound library (234 effects, amplifiers, cabinets, instruments and drum kits), loadable sound modules and their compiler `soundc`, the converter `soundconv`, and Sound Studio | GPL-3.0-or-later |
+| [open-sharc-sounds](https://github.com/labeth/open-sharc-sounds) | The sound library (234 effects, amplifiers, cabinets, instruments and drum kits), loadable sound modules, their compiler `soundc` and the converter `soundconv` | GPL-3.0-or-later |
+| [open-sound-studio](https://github.com/labeth/open-sound-studio) | Sound Studio: static web page and native app to browse, make, preview and load sounds, and try sounds on HX Stomp from RAM | GPL-3.0-or-later |
 | [open-helixlt-firmware](https://github.com/labeth/open-helixlt-firmware) | The firmware: guitar, bass, synth, drums, layering; host (Rust) and DSP (C and assembly with our toolchain) | GPL-3.0-or-later |
 
 Every repository is GPL-3.0-or-later, so that the whole project stays open under one licence. The
@@ -91,8 +92,8 @@ Today: the simulator on a Linux PC, with your own firmware or the SDK templates.
 ```sh
 # the simulator needs the toolchain beside it, in a folder of this name
 git clone https://github.com/labeth/open-sharc-toolchain.git
-git clone https://github.com/labeth/open-helixlt-sim.git
-cd open-helixlt-sim
+git clone https://github.com/labeth/open-helix-sim.git
+cd open-helix-sim
 cargo build --release
 # an update package you own: list its records, or make a factory eMMC image from it
 cargo run --release -p helixlt-sim -- info Helix_LT_v3.80.0_0x….hxf
@@ -106,8 +107,8 @@ cargo run --release -p helixlt-sim -- run --emmc emmc.img --host host.elf --dsp 
 The SDK builds its templates and runs them in the simulator with one command, `cargo xtask run`.
 Setup for every repository: [getting started](docs/getting-started.md).
 
-Next: Sound Studio (`open-helixlt-sounds/studio`), a web page and native program in which you make
-sounds in Faust or C, hear them, and add them to or remove them from the unit over USB.
+Next: Sound Studio ([open-sound-studio](https://github.com/labeth/open-sound-studio)), a web page and native program in which you make
+sounds in Faust or C, hear them, and add them to or remove them from the unit over USB (or try them on an HX Stomp from RAM).
 
 ## Read next
 
@@ -129,7 +130,7 @@ a system of systems, held to the product life-cycle tier with the foundation and
 It is a CUE module, `github.com/labeth/open-helixlt/model@v0`, with
 [`model/engmod.yml`](model/engmod.yml) as its manifest.
 
-- **Subsystems:** the published models of the five repositories (`sim`, `tc`, `sdk`, `snd`,
+- **Subsystems:** the published models of the five repositories that carry engineering models (`sim`, `tc`, `sdk`, `snd`,
   `fw`), each at the product tier.
 - **Units:** `FU-FAM-GOVERNANCE` (this README, status, the model), `FU-FAM-SPECS` (the
   specifications), `FU-FAM-PROVENANCE` (provenance and licence rules), `FU-FAM-SAFETY` (update,
