@@ -17,7 +17,7 @@ dependencies:
       version: v0.1.0
       publications:
         - public
-      digest: sha256:028aba0daec950b9931cb66b0cee9f9660ed44719cc146e20f46d7150b283772
+      digest: sha256:6d3b26a77953ca4260c7ac466d055d9acaf7f1a7a422122bdda0dbb0abeea0fd
     - alias: snd
       path: github.com/labeth/open-sharc-sounds/model@v0
       version: v0.1.0

@@ -67,8 +67,10 @@ open-sharc-toolchain/tools/faust-sir/build.sh
 
 ## 3. Build and test each repository
 
-Each but `open-helixlt` is a Cargo workspace, and in each of them these are the checks that CI runs. `open-helixlt-firmware` has
-no workspace in its root: there they run in `policy/`, `host/` and `dsp/`, in `dsp/` with `--release`.
+Each code repository except `open-helixlt-firmware` and `open-sound-studio` has a Cargo workspace in its root, and in each of
+them these are the checks that CI runs. `open-helixlt-firmware` has no workspace in its root: there they run in `policy/`,
+`host/` and `dsp/`, in `dsp/` with `--release`. `open-sound-studio` is a Node/Vite repository (`npm run check`) with Cargo
+crates in `bridge/`, `screen/`, `convert/`, `builder/`, `unit/` and `src-tauri/`.
 
 ```sh
 cargo fmt --all --check
