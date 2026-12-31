@@ -52,6 +52,7 @@ decisions:
     code, as open-dso does for the oscilloscope family.
   consequences:
   - The repositories' CONTRIBUTING files repeat the part of the shared rules that concerns them and point here.
+  - 'Historical note: on 30 December 2026 open-helixlt-sim was renamed open-helix-sim and open-helixlt-sounds was split into open-sharc-sounds and open-sound-studio (six code repositories, seven project repositories including open-helixlt, plus open-sharc-sim).'
 - id: ADR-FAM-ONE-LICENCE
   title: Every repository of the family is GPL-3.0-or-later
   status: accepted
