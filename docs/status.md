@@ -192,7 +192,7 @@ Red at this state, by name:
 - `filterpluck`: a click of 7.0 dB where 6 is allowed.
 - The 36 presets of the library, played on both simulated DSPs: 28 sound as on the computer. Four miss two blocks when they are
   loaded, and in six a snapshot is louder, softer or of another tone than allowed; a large part of that is what sounded before it.
-- `test_joined_checks_that_the_string_was_not_stopped`: the short wrong note of guitar to MIDI.
+- `test_a_ringing_note_is_no_gap_before_a_stopped_hammer_on` allows two of its 36 pairs: the short wrong note of guitar to MIDI.
 - `module_check` and `guard_check` of the firmware and four of five parts of `times_check`: they do not reckon with the one bit of
   the converters. At the right level they pass.
 - The fifth part of `times_check`: once in 437 blocks a piece of idle work waited for the next block, though by the test's reckoning
